@@ -1,0 +1,147 @@
+---
+title: Upgrade the stock firmware
+description: "Upgrade Turing Machines' BMC firmware on a Turing Pi 2: from the web interface on 2.x, or from an SD card from 1.x or a BMC that no longer boots."
+slug: handbook/how-to/turing-pi-2/upgrade-stock-firmware
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+This page is about Turing Machines' **stock** firmware. To move to the
+firmware on this site instead, follow
+[Upgrading from stock](/guides/upgrade-from-stock/).
+
+Stock releases are at
+[firmware.turingpi.com/turing-pi2](https://firmware.turingpi.com/turing-pi2/):
+a `.tpu` file for upgrading from the web interface, an `.img` file for an
+SD card.
+
+:::caution[2.4 boards: shut the nodes down first]
+The upgrade ends with a BMC reboot. On a **2.4** board that power-cycles all
+four nodes ([why](/handbook/reference/turing-pi-2/board-revisions/)).
+:::
+
+Which way depends on what the BMC runs now. The web interface's header
+shows its version.
+
+<Tabs>
+<TabItem label="From 2.x">
+
+The BMC upgrades itself from a `.tpu` file, and keeps your settings and
+files.
+
+1. In the web interface, open **Firmware Upgrade**, choose the `.tpu`
+   file, and **Upgrade**. Confirm.
+
+   ![Choosing the .tpu file](../../../../../assets/handbook/1fac580-image.png)
+
+2. The file uploads, then the BMC verifies what it wrote. If verification
+   fails, it keeps the firmware it had.
+
+   ![Uploading](../../../../../assets/handbook/89e0309-image.png)
+
+   ![Verifying](../../../../../assets/handbook/c0695f8-image.png)
+
+3. **Reboot** when asked. After about a minute, reload the page: the new
+   version is in the header.
+
+   ![The new version in the header](../../../../../assets/handbook/cb8a0e3-image.png)
+
+**Going to 2.1 from 2.0, with your own network settings?** 2.1 moved the
+network onto a bridge, and the upgrade rewrites `/etc/network/interfaces`
+to match, keeping the old one as `interfaces_bak`. If you edited that file,
+check whether it needs migrating, on the BMC:
+
+```shell
+if [ -f "/mnt/overlay/upper/etc/network/interfaces" ] && (grep -qE "^[^#]*eth0" "/mnt/overlay/upper/etc/network/interfaces" || ! grep -qE "node[1-4]|ge[01]" "/mnt/overlay/upper/etc/network/interfaces"); then echo "migration required"; else echo "not affected"; fi
+```
+
+To migrate it by hand instead, `touch /root/.disable_interface_migration`
+before upgrading, and start from the
+[reference configuration](https://github.com/turing-machines/BMC-Firmware/blob/master/tp2bmc/board/tp2bmc/overlay/etc/network/interfaces).
+
+</TabItem>
+<TabItem label="From 1.x, or a BMC that won't boot">
+
+The BMC is reinstalled from an SD card. **This erases your settings and
+files on the BMC**, and everything on the card. The image is under 100 MB,
+so any card will do.
+
+**1. Write the `.img` to the card.**
+
+On Windows, with [Win32 Disk Imager](https://win32diskimager.org/): choose
+the image and the card's drive letter (the first, if it has several), and
+**Write**.
+
+![Win32 Disk Imager with the image and the card chosen](../../../../../assets/handbook/9b62ef9-image.png)
+
+On Linux or macOS, find the card: run `lsblk` (on macOS,
+`diskutil list`), insert the card, run it again. Use the whole disk
+(`sde`, `disk6`), not a partition. On macOS, unmount it first with
+`sudo diskutil unmountDisk /dev/disk6`. Then:
+
+```shell
+sudo dd if=~/Downloads/tp2-firmware-sdcard-v2.x.x.img of=/dev/sde bs=1M
+```
+
+**2. Boot the board from it.** With the power off, put the card in the
+slot on the back and power on (or insert it and press BMC RESET). After a
+few seconds all four Ethernet port LEDs blink slowly: it is ready.
+
+![The LEDs blinking slowly: ready](../../../../../assets/handbook/4624d51-ready.gif)
+
+**3. Confirm.** Press **KEY1** three times quickly (or the case's power
+button), or type `CONFIRM` on the serial console. The LEDs light one at a
+time, left to right, while it writes.
+
+![The LEDs running left to right: writing](../../../../../assets/handbook/7eaa3ad-busy.gif)
+
+**4. Wait for the double blink.** Two blinks, repeated, means done.
+
+![Double blink: done](../../../../../assets/handbook/04e1f28-done.gif)
+
+An SOS pattern means it failed. Nothing is broken that another attempt will
+not fix, but the BMC will not boot until one succeeds.
+
+![The SOS pattern: failed](../../../../../assets/handbook/59d3ab0-error.gif)
+
+**5. Remove the card** and power the board off and on (or press BMC RESET).
+The first boot takes over a minute while it makes new keys.
+
+**Card can't come out?** Left in, it would reinstall at every boot. Wipe its
+start instead: from the serial console, interrupt U-Boot and run
+`mmc erase 0 1000`; or boot into
+[safe mode](/handbook/how-to/turing-pi-2/recover-the-bmc/) and run
+`dd if=/dev/zero of=/dev/mmcblk0 count=4096`. Either way the card needs
+partitioning again afterwards.
+
+</TabItem>
+<TabItem label="From 1.x, without reaching the card">
+
+If the BMC still runs but its SD slot is hard to reach, write the card
+through the BMC over SSH. This erases the card, so save it first if it
+holds anything you want:
+
+```shell
+ssh root@turingpi.local umount /mnt/sdcard
+ssh root@turingpi.local dd if=/dev/mmcblk0 > sdcard-backup.img
+```
+
+Write the firmware `.img` to the card:
+
+```shell
+ssh root@turingpi.local dd of=/dev/mmcblk0 < tp2-firmware-sdcard-v2.x.x.img
+```
+
+Then reboot the BMC and carry on from step 2 of the previous tab, wiping
+the card at the end as described there. To put your files back
+afterwards:
+
+```shell
+ssh root@turingpi.local dd of=/dev/mmcblk0 < sdcard-backup.img
+```
+
+</TabItem>
+</Tabs>
+
+Going back from 2.x to 1.x is possible but best avoided: the 1.x flashing
+tool does not carry over the flash's wear counters.

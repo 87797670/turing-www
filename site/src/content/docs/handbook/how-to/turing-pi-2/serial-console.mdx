@@ -1,0 +1,92 @@
+---
+title: Open the BMC's serial console
+description: "Reach the Turing Pi 2 BMC's console over a 3.3 V USB to TTL cable from Windows, macOS or Linux: wiring, the port, and 115200 baud."
+slug: handbook/how-to/turing-pi-2/serial-console
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+The serial console works with no network at all, shows the BMC's boot as
+it happens, and gives you a root shell. You need a **3.3 V** USB to TTL
+cable; a 5 V one can damage the board.
+
+## 1. Wire it
+
+To the BMC's UART header
+([where it is](/handbook/reference/turing-pi-2/headers-and-buttons/#bmc)).
+Cables differ in how many wires they have; only three matter, and the data
+lines cross over:
+
+| Cable | Board |
+|---|---|
+| GND | GND |
+| TXD | RXD |
+| RXD | TXD |
+
+![A USB to TTL cable wired to the BMC's header](../../../../../assets/handbook/0dfe289-image.png)
+
+## 2. Open the port
+
+The settings are the same everywhere: **115200** baud, 8 data bits, no
+parity, 1 stop bit.
+
+<Tabs>
+<TabItem label="Windows">
+
+1. Plug the cable in. Device Manager lists it under **Ports** as a COM
+   port; note its number.
+
+   ![The cable as COM9 in Device Manager](../../../../../assets/handbook/ff1ed0a-image.png)
+
+2. Install [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
+3. In PuTTY choose **Serial**, enter the port (`COM9`) and speed `115200`,
+   and **Open**.
+
+   ![PuTTY set to COM9 at 115200](../../../../../assets/handbook/326bb0f-image.png)
+
+</TabItem>
+<TabItem label="macOS">
+
+1. Plug the cable in and find its device:
+
+   ```shell
+   ls /dev/cu.*
+   ```
+
+   It is `/dev/cu.usbserial…` or `/dev/cu.usbmodem…`.
+
+2. Open it:
+
+   ```shell
+   screen /dev/cu.usbserial-XXXX 115200
+   ```
+
+   Leave `screen` with Ctrl-A, then K. CoolTerm and Serial are graphical
+   alternatives.
+
+</TabItem>
+<TabItem label="Linux">
+
+1. Plug the cable in and find its device in `sudo dmesg | tail`: usually
+   `/dev/ttyUSB0` or `/dev/ttyACM0`. `/dev/serial/by-id/` has a stable
+   name for it.
+
+2. Open it with either:
+
+   ```shell
+   sudo picocom -b 115200 /dev/ttyUSB0
+   sudo screen /dev/ttyUSB0 115200
+   ```
+
+   Leave `picocom` with Ctrl-A, then Ctrl-X. Inside tmux, where Ctrl-A may
+   be taken, `picocom -e b` makes it Ctrl-B, Ctrl-X.
+
+</TabItem>
+</Tabs>
+
+## 3. Log in
+
+Press Enter for a login prompt, and log in as `root` / `turing`. To watch
+the BMC boot from the start, press **BMC RESET**; on a **2.4** board that
+also power-cycles the nodes
+([why](/handbook/reference/turing-pi-2/board-revisions/)).

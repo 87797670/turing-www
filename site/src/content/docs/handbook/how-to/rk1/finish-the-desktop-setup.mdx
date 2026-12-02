@@ -1,0 +1,32 @@
+---
+title: Finish the RK1 Desktop setup
+description: "The RK1 Ubuntu Desktop image asks for its user, hostname and password at the screen on first boot. Where to plug in the monitor, keyboard and mouse."
+slug: handbook/how-to/rk1/finish-the-desktop-setup
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+The Desktop image has no user, hostname or password until you set them at
+the screen on its first boot. Until then SSH does not work.
+
+1. Put the RK1 in **node 1**: HDMI is wired only to node 1.
+2. Connect the monitor to the HDMI port, and the keyboard and mouse:
+
+   <Tabs>
+   <TabItem label="2.4">
+   To the white USB-A port labelled `USB_OTG`, with the BMC routing USB to
+   node 1 (web interface, **USB** page, or `tpi usb -n 1 host`).
+   </TabItem>
+   <TabItem label="2.5">
+   To the USB-A port. On a 2.5 it is wired to node 1 only, so there is
+   nothing to switch.
+   </TabItem>
+   </Tabs>
+
+   A USB controller in a Mini PCIe slot also works; controllers based on the
+   Renesas D720201 and D720202 are known to.
+
+3. Flash the Desktop image
+   ([through the BMC](/handbook/how-to/turing-pi-2/flash-a-node/) or
+   [over USB](/handbook/how-to/rk1/flash-over-usb/)) and turn the node on.
+4. Follow the setup on the screen.

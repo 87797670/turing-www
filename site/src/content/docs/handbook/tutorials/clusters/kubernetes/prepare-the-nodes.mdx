@@ -1,0 +1,163 @@
+---
+title: 1. Prepare the nodes
+description: "Kubernetes on a Turing Pi 2, part 1: give each RK1 or CM4 node its OS, a fixed address, a host name and SSH, ready for K3s."
+slug: handbook/tutorials/clusters/kubernetes/prepare-the-nodes
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Part 1 of [A Kubernetes cluster on a Turing Pi 2](/handbook/tutorials/clusters/kubernetes/).
+At the end, each of the four nodes runs Linux at its own fixed address and
+host name, they can find each other by name, and you can SSH to each.
+
+Every node needs the same four things, however it gets them:
+
+- a 64-bit Linux
+- a **fixed address** and a **host name** from the plan
+- **SSH**, as root or a user with `sudo`
+- memory cgroups turned on, which containers need
+
+Choose your module:
+
+<Tabs>
+<TabItem label="Turing RK1">
+
+Ubuntu Server for the RK1 already has cgroups and SSH. For each node:
+
+1. **Flash Ubuntu Server** and log in, as in
+   [A Turing Pi 2 with an RK1](/handbook/tutorials/rk1/first-board/),
+   in that node's slot.
+
+2. **Name it.** For node 1:
+
+   ```shell
+   sudo hostnamectl set-hostname cube01
+   ```
+
+3. **Fix its address.** Find the Ethernet interface's name with `ip link`
+   (`eth0` here), then write `/etc/netplan/90-static.yaml`:
+
+   ```yaml
+   network:
+     version: 2
+     ethernets:
+       eth0:
+         dhcp4: false
+         addresses: [10.0.0.60/24]
+         routes:
+           - to: default
+             via: 10.0.0.254
+         nameservers:
+           addresses: [1.1.1.1, 8.8.8.8]
+   ```
+
+   ```shell
+   sudo chmod 600 /etc/netplan/90-static.yaml
+   sudo netplan apply
+   ```
+
+   Your SSH session drops; reconnect to the new address.
+
+Repeat for nodes 2 to 4, with their own names and addresses.
+
+</TabItem>
+<TabItem label="Raspberry Pi CM4">
+
+DietPi is used because it sets itself up unattended from one text file on
+its boot partition: network, SSH, packages, all before you first log in.
+
+1. **Download** the [DietPi](https://dietpi.com/#download) image for
+   **Raspberry Pi 2/3/4** (64-bit).
+
+2. **Write it to node 1.** Make node 1's storage a USB drive with `rpiboot`,
+   as in [Flash a CM4 over USB](/handbook/how-to/cm4/flash-over-usb/)
+   (steps 1 to 3). In Raspberry Pi Imager choose **Use custom** and the
+   DietPi image, then the disk, and write it **without** Imager's
+   settings: DietPi configures itself.
+
+   ![Use custom in Raspberry Pi Imager](../../../../../../assets/handbook/609b366-image.png)
+
+   When it finishes, a small boot partition (about 126 MB) is on your
+   computer; unplug and replug the cable if it does not appear.
+
+   ![The DietPi boot partition's files](../../../../../../assets/handbook/8a4ea4f-image.png)
+
+3. **Configure it.** In `dietpi.txt`, find these settings and change them;
+   leave the rest of the file as it is. For node 1:
+
+   ```text
+   AUTO_SETUP_AUTOMATED=1
+   AUTO_SETUP_ACCEPT_LICENSE=1
+   AUTO_SETUP_HEADLESS=1
+   AUTO_SETUP_TIMEZONE=Europe/Bratislava
+   AUTO_SETUP_NET_ETHERNET_ENABLED=1
+   AUTO_SETUP_NET_WIFI_ENABLED=0
+   AUTO_SETUP_NET_USESTATIC=1
+   AUTO_SETUP_NET_STATIC_IP=10.0.0.60
+   AUTO_SETUP_NET_STATIC_MASK=255.255.255.0
+   AUTO_SETUP_NET_STATIC_GATEWAY=10.0.0.254
+   AUTO_SETUP_NET_STATIC_DNS=1.1.1.1 8.8.8.8
+   AUTO_SETUP_NET_HOSTNAME=cube01
+   AUTO_SETUP_BOOT_WAIT_FOR_NETWORK=1
+   AUTO_SETUP_SSH_SERVER_INDEX=-2
+   AUTO_SETUP_GLOBAL_PASSWORD=choose-a-password
+   CONFIG_SERIAL_CONSOLE_ENABLE=1
+   SURVEY_OPTED_IN=0
+   ```
+
+   and add these lines, which install vim, OpenSSH and pip on first boot:
+
+   ```text
+   AUTO_SETUP_INSTALL_SOFTWARE_ID=20
+   AUTO_SETUP_INSTALL_SOFTWARE_ID=105
+   AUTO_SETUP_INSTALL_SOFTWARE_ID=130
+   ```
+
+   Your own [time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+   and addresses go in place of these. Every setting is described in
+   [DietPi's own dietpi.txt](https://github.com/MichaIng/DietPi/blob/master/dietpi.txt).
+
+   In `cmdline.txt`, one line, add this to the **end**, on the same line,
+   without removing anything:
+
+   ```text
+   cgroup_enable=cpuset cgroup_enable=memory cgroup_memory=1
+   ```
+
+4. **Boot it.** Eject the disk, then on the BMC put node 1 back to normal
+   and start it:
+
+   ```shell
+   tpi usb host -n 1
+   tpi power off -n 1
+   tpi power on -n 1
+   ```
+
+   DietPi sets itself up, which takes several minutes. Then
+   `ssh root@10.0.0.60`, with the password you set.
+
+Repeat steps 2 to 4 for nodes 2 to 4 (`-n 2` and so on), changing only
+`AUTO_SETUP_NET_STATIC_IP` and `AUTO_SETUP_NET_HOSTNAME`.
+
+</TabItem>
+</Tabs>
+
+## On every node
+
+Whatever the module: update it, install `iptables`, and add all four nodes
+to `/etc/hosts` so they find each other by name. As root:
+
+```shell
+apt update && apt -y upgrade
+apt -y install iptables
+cat >> /etc/hosts <<'EOF'
+10.0.0.60 cube01 cube01.local
+10.0.0.61 cube02 cube02.local
+10.0.0.62 cube03 cube03.local
+10.0.0.63 cube04 cube04.local
+EOF
+```
+
+`ping cube04` from `cube01` should now answer.
+
+Next: [2. Install K3s](/handbook/tutorials/clusters/kubernetes/install-k3s/)

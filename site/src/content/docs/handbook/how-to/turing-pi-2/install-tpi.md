@@ -1,0 +1,31 @@
+---
+title: Install tpi
+description: "Install the tpi command line tool on your own computer to control a Turing Pi 2 from it: a release binary, the AUR, or cargo."
+slug: handbook/how-to/turing-pi-2/install-tpi
+---
+
+`tpi` is already on the BMC. To run it from your own computer, any of:
+
+- **A release binary**, from the
+  [BMC-Firmware releases](https://github.com/turing-machines/BMC-Firmware/releases).
+- **The newest build**, from the tool's
+  [build workflow](https://github.com/turing-machines/tpi/actions/workflows/build.yml):
+  open a run, and its files are under **Artifacts**.
+- **Arch Linux:** the [`tpi` AUR package](https://aur.archlinux.org/packages/tpi).
+- **From source**, with a Rust toolchain:
+
+  ```shell
+  cargo install tpi
+  ```
+
+  or clone [the repository](https://github.com/turing-machines/tpi) and
+  `cargo build --release`.
+
+Then try it:
+
+```shell
+tpi power status
+```
+
+It looks for the board at `turingpi.local`; elsewhere, add
+`--host 192.0.2.10`. What else it does: [tpi](/handbook/reference/turing-pi-2/tpi/).

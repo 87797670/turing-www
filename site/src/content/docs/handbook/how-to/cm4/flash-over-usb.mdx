@@ -1,0 +1,122 @@
+---
+title: Flash a CM4 over USB
+description: "Write an OS onto a Raspberry Pi CM4's eMMC or SD card in a Turing Pi 2 from your computer, with rpiboot and Raspberry Pi Imager over the USB OTG port."
+slug: handbook/how-to/cm4/flash-over-usb
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+`rpiboot` makes the CM4's storage appear on your computer as a USB drive.
+Raspberry Pi Imager then writes it like any SD card, with its settings
+for user, SSH and host name. It works for a CM4's eMMC and for an SD card
+in the adapter. With both present, **take the SD card out** while flashing
+the eMMC.
+
+A CM4 Lite's SD card can also simply be written in a card reader.
+
+To flash through the BMC instead, without a cable:
+[Flash a node from the BMC](/handbook/how-to/turing-pi-2/flash-a-node/).
+
+## 1. Connect the cable
+
+<Tabs>
+<TabItem label="2.4">
+The vertical USB-A port labelled `USB_OTG`, beside the HDMI port, to your
+computer. A **USB A to A** cable works best; some people have had trouble
+with USB A to C.
+
+![The USB OTG port on a 2.4 board](../../../../../assets/handbook/6535f89-image.png)
+</TabItem>
+<TabItem label="2.5">
+The USB-C port labelled `USB_OTG`, to your computer with a **USB A to C**
+cable.
+</TabItem>
+</Tabs>
+
+## 2. Start rpiboot
+
+Install `rpiboot`:
+
+- **Windows:** the [installer](https://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe).
+- **macOS, Linux:** build it from [raspberrypi/usbboot](https://github.com/raspberrypi/usbboot#building).
+
+Start it, and leave it waiting:
+
+<Tabs>
+<TabItem label="Windows">
+In a Command Prompt:
+
+```text
+cd "C:\Program Files (x86)\Raspberry Pi"
+rpiboot -d .\msd
+```
+</TabItem>
+<TabItem label="macOS">
+```shell
+sudo ./rpiboot
+```
+</TabItem>
+<TabItem label="Linux">
+```shell
+sudo ./rpiboot
+```
+</TabItem>
+</Tabs>
+
+```text
+Waiting for BCM2835/6/7/2711...
+```
+
+## 3. Put the node into flash mode
+
+With the node **off**, on the BMC or from your computer:
+
+```shell
+tpi usb flash -n 1
+tpi power on -n 1
+```
+
+`rpiboot` finds the module, loads its boot code, and the CM4's storage
+appears as a new disk.
+
+![The CM4's storage as a new disk in Disk Management](../../../../../assets/handbook/5eeac89-image.png)
+
+## 4. Write it with Raspberry Pi Imager
+
+In [Raspberry Pi Imager](https://www.raspberrypi.com/software/):
+
+1. Choose the OS. For a server node, **Raspberry Pi OS (other)** →
+   **Raspberry Pi OS Lite (64-bit)**.
+
+   ![Choosing Raspberry Pi OS Lite (64-bit)](../../../../../assets/handbook/fa8da45-image.png)
+
+2. Choose the storage: the new disk. Check it is the right one.
+
+   ![Choosing the CM4's disk](../../../../../assets/handbook/fc0f1aa-image.png)
+
+3. Open the settings (the cog, or **Edit settings**): set the host name,
+   the user and password, and **enable SSH**. Without this you cannot log
+   in over the network.
+
+   ![Setting the host name and user](../../../../../assets/handbook/e5e1bd6-image.png)
+
+   ![Enabling SSH](../../../../../assets/handbook/6bd5470-image.png)
+
+4. **Write**, and let it verify.
+
+   ![Writing](../../../../../assets/handbook/901d968-image.png)
+
+## 5. Boot it
+
+Put the node back into normal USB mode and power-cycle it:
+
+```shell
+tpi usb host -n 1
+tpi power off -n 1
+tpi power on -n 1
+```
+
+It takes its address from DHCP; your router's lease list shows it under the
+host name you set. `ssh` to it with the user you set.
+
+![Logged in to the CM4 over SSH](../../../../../assets/handbook/2cd5164-image.png)

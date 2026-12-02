@@ -1,0 +1,163 @@
+---
+title: Flash a Jetson Orin
+description: "Install Jetson Linux onto a Jetson Orin NX or Orin Nano in a Turing Pi 2, by hand with Nvidia's initrd flash tool, onto its NVMe drive."
+slug: handbook/how-to/jetson/flash-orin
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Nvidia's SDK Manager does not flash Orin modules on third-party carrier
+boards such as the Turing Pi 2, so this is done by hand with the tools
+inside Jetson Linux. It was written for **Jetson Linux 35.3.1**
+(JetPack 5.1.1); later 35.x releases follow the same steps. Expect 15 to
+30 minutes of flashing, after the preparation.
+
+**You need**
+
+- an Ubuntu 20.04 computer or VM
+  ([preparing one](/handbook/how-to/jetson/prepare-a-flashing-host/))
+- the module in a node with an **NVMe drive** in that node's M.2 slot, and
+  a [heatsink](/handbook/how-to/jetson/fit-a-heatsink/)
+- a plain USB data cable, no "smart" cables:
+
+  <Tabs>
+  <TabItem label="2.4">
+  **USB A to A**, into the white USB-A port labelled `USB_OTG`. A to C
+  cables rarely work here.
+  </TabItem>
+  <TabItem label="2.5">
+  **USB A to C**, into the USB-C port labelled `USB_OTG`.
+  </TabItem>
+  </Tabs>
+
+:::caution[2.4: avoid node 1]
+Flashing over USB fails in node 1 on some 2.4 boards. Flash in another
+node -- node 2 here -- and move the module afterwards if you want it in
+node 1.
+:::
+
+## 1. Prepare Jetson Linux
+
+On the Ubuntu machine:
+
+```shell
+sudo apt install -y qemu-user-static nano ssh
+```
+
+Download two files from the [Jetson Linux page](https://developer.nvidia.com/linux-tegra),
+for the release you want: the **Driver Package (BSP)** and the **Sample
+Root Filesystem**. Nvidia asks you to log in, so use the browser rather
+than `wget`.
+
+![The Jetson Linux download table](../../../../../assets/handbook/0ac96c0-11529472494877.png)
+
+Unpack them, the file system inside the driver package (`sudo` matters
+here). With the 35.3.1 file names:
+
+```shell
+cd ~
+tar xpf Downloads/Jetson_Linux_R35.3.1_aarch64.tbz2
+sudo tar xpf Downloads/Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2 \
+  -C Linux_for_Tegra/rootfs/
+```
+
+**Tell it there is no EEPROM.** Nvidia's own carrier boards have an EEPROM
+the flasher reads; the Turing Pi 2 has none, so set its size to 0:
+
+```shell
+sed -i 's/cvb_eeprom_read_size = <0x100>/cvb_eeprom_read_size = <0x0>/g' \
+  Linux_for_Tegra/bootloader/t186ref/BCT/tegra234-mb2-bct-misc-p3767-0000.dts
+```
+
+Then:
+
+```shell
+cd Linux_for_Tegra/
+sudo ./apply_binaries.sh
+sudo ./tools/l4t_flash_prerequisites.sh
+```
+
+**Create the user now.** Without this, the first boot needs a monitor,
+keyboard and mouse to set one up, which only works in node 1 and with
+[extra USB ports](/handbook/how-to/jetson/add-usb-ports/):
+
+```shell
+sudo ./tools/l4t_create_default_user.sh -u YOUR-USER -p YOUR-PASSWORD -n orin1 -a
+```
+
+`-n` is the host name; `-a` logs in automatically on a desktop. Accept the
+licence (right arrow to **Accept**, then Enter).
+
+## 2. Put the module in recovery mode
+
+With node 2 **off**, set its USB mode to **flash**, then turn it on. In the
+web interface, or on the BMC:
+
+```shell
+tpi usb flash -n 2
+tpi power on -n 2
+```
+
+Connect the USB cable to the Ubuntu machine. In a VM, connect the new
+device to it if asked. Check it is there:
+
+```shell
+lsusb
+# ... NVIDIA Corp. APX
+```
+
+![The module as NVIDIA Corp. APX in lsusb](../../../../../assets/handbook/49ebbc3-11529427150237.png)
+
+No `APX` device? Check the node is in flash mode and was turned on after
+being set, that the cable carries data, and in a VM that the device is
+connected to the VM.
+
+## 3. Flash
+
+From `Linux_for_Tegra`, onto the NVMe drive:
+
+```shell
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
+  -c tools/kernel_flash/flash_l4t_external.xml \
+  -p "-c bootloader/t186ref/cfg/flash_t234_qspi.xml" \
+  --showlogs --network usb0 jetson-orin-nano-devkit internal
+```
+
+For a USB drive (untested), use `--external-device sda1`; for the Orin
+Nano Developer Kit module's SD card, `mmcblk0p1`.
+
+After 5 to 10 minutes the `APX` device disconnects and a **Linux for
+Tegra** device appears in its place. In a VM, it must be connected to the
+VM within about 30 seconds, or the flash times out; connect it and start
+again if it does.
+
+![The Linux for Tegra device appearing](../../../../../assets/handbook/50f916b-11529432399517.png)
+
+The module's fan does not spin for the first part. That is fine: the
+heatsink copes. The flasher exits when it is done.
+
+![The flasher finished](../../../../../assets/handbook/0c6ddaa-11529427160605.png)
+
+If it fails with an error early on, power the node off and on (or restart
+the board) and run it again.
+
+## 4. First boot
+
+Set the node's USB mode back to normal and restart it, unplugging the
+cable:
+
+```shell
+tpi usb host -n 2
+tpi power off -n 2
+tpi power on -n 2
+```
+
+With the user created in step 1, it is on the network:
+`ssh YOUR-USER@orin1.local`. Without it, finish the setup on a monitor,
+keyboard and mouse in node 1 (SW1 at `off on on off`).
+
+To move it to another node, shut it down first (`sudo poweroff`), then
+move the module **and its NVMe drive**.
+
+The system has no JetPack yet:
+[Set up JetPack](/handbook/how-to/jetson/set-up-jetpack/).

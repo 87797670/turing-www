@@ -1,0 +1,120 @@
+---
+title: Flash an RK1 over USB
+description: "Write an OS image onto a Turing RK1's eMMC from a Linux computer over the board's USB OTG port with rkdeveloptool: several times faster than the BMC."
+slug: handbook/how-to/rk1/flash-over-usb
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+About 10 minutes for a Server image, against an hour
+[through the BMC](/handbook/how-to/turing-pi-2/flash-a-node/).
+
+**You need**
+
+- A Linux computer. Ubuntu 22.04 is known to work, and so is an Ubuntu VM
+  in VMware Player
+  ([set one up](/handbook/how-to/jetson/prepare-a-flashing-host/), with
+  Ubuntu 22.04 instead).
+- The cable for your board's revision:
+
+  <Tabs>
+  <TabItem label="2.4">
+  A **USB A to A** cable, into the white USB-A port on the back labelled
+  `USB_OTG`.
+  </TabItem>
+  <TabItem label="2.5">
+  A **USB A to C** cable, into the USB-C port on the back labelled
+  `USB_OTG`.
+  </TabItem>
+  </Tabs>
+
+- An [RK1 image](/handbook/reference/rk1/os-images/), uncompressed, and
+  [`MiniLoaderAll.bin`](https://firmware.turingpi.com/misc/MiniLoaderAll.bin).
+
+:::caution[2.4: avoid node 1]
+On some 2.4 boards, flashing over USB fails in node 1. Move the module to
+another slot to flash it, then move it back.
+:::
+
+## 1. Build rkdeveloptool
+
+Once, on the Linux computer:
+
+```shell
+sudo apt update
+sudo apt -y install make g++ libudev-dev libusb-1.0-0-dev dh-autoreconf pkg-config libusb-1.0 git
+git clone https://github.com/rockchip-linux/rkdeveloptool.git
+cd rkdeveloptool
+# fixes a build error with recent compilers
+sed -i 's/snprintf(buffer, sizeof(buffer), "%s", chip);/snprintf(buffer, sizeof(buffer), "%.*s", static_cast<int>(sizeof(buffer) - 1), chip);/g' main.cpp
+aclocal
+autoreconf -i
+./configure
+make
+sudo make install
+```
+
+## 2. Put the node into flash mode
+
+Connect the cable. Then, with the node **off**, set its USB mode to
+**Flash** and power it on. Node 4 here.
+
+In the BMC's web interface, on **USB**:
+
+![Setting node 4's USB mode to Flash](../../../../../assets/handbook/1260eaa-image.png)
+
+then on **Power**:
+
+![Turning node 4 on](../../../../../assets/handbook/96f4b79-image.png)
+
+Or with `tpi`, on the BMC or from your computer:
+
+```shell
+tpi usb -n 4 flash
+tpi power -n 4 on
+```
+
+## 3. Write the image
+
+Check the module is visible. In a VM, connect the USB device to the VM when
+asked.
+
+```shell
+sudo rkdeveloptool ld
+# DevNo=1	Vid=0x2207,Pid=0x350b,LocationID=201	Maskrom
+```
+
+Load the loader:
+
+```shell
+sudo rkdeveloptool db /path/to/MiniLoaderAll.bin
+# Downloading bootloader succeeded.
+```
+
+The device's USB ID changes here; in a VM, connect it to the VM again.
+Then write the image:
+
+```shell
+sudo rkdeveloptool wl 0x0 /path/to/ubuntu.img
+```
+
+It is done when it reaches 100%.
+
+![rkdeveloptool writing an image](../../../../../assets/handbook/497841d-image.png)
+
+![rkdeveloptool finished](../../../../../assets/handbook/53d189c-image.png)
+
+## 4. Boot it
+
+Set the node's USB mode back to **Device** and reset it:
+
+![Setting the USB mode back to Device](../../../../../assets/handbook/f5b32d0-image.png)
+
+```shell
+tpi usb -n 4 device
+tpi power -n 4 reset
+```
+
+The Server image logs in as `ubuntu` / `ubuntu`. The Desktop image needs
+its [first-boot setup](/handbook/how-to/rk1/finish-the-desktop-setup/)
+before SSH works.

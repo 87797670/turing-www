@@ -1,0 +1,144 @@
+---
+title: A Turing Pi 2 with a CM4
+description: "From parts to an SSH login: fit a Raspberry Pi CM4 to a Turing Pi 2, flash Raspberry Pi OS Lite onto it over USB, and log in to it."
+slug: handbook/tutorials/cm4/first-board
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+By the end of this you will have a Raspberry Pi CM4 in node 1 of a Turing
+Pi 2, running Raspberry Pi OS Lite, and you will be logged in to it over
+SSH.
+
+It takes about half an hour.
+
+**You need**
+
+- a Turing Pi 2, and to know whether it is a **2.4** or a **2.5**
+  ([the difference](/handbook/reference/turing-pi-2/board-revisions/))
+- a Raspberry Pi CM4 with eMMC, and a CM4 adapter
+- a power supply for the board ([options](/handbook/reference/turing-pi-2/power/))
+- an Ethernet cable to your network, which hands out addresses by DHCP
+- a computer on the same network, with
+  [Raspberry Pi Imager](https://www.raspberrypi.com/software/) installed
+- a USB cable for the board: **A to A** for a 2.4, **A to C** for a 2.5
+
+## 1. Fit the CM4 to its adapter
+
+Find the module's outline printed on the adapter, place the CM4 inside it
+the right way round, and press it down evenly onto both connectors.
+
+![The CM4 seated on the adapter](../../../../../assets/handbook/61d568d-image.png)
+
+## 2. Put it in node 1
+
+With the board unplugged, line the adapter's notch up with the key in the
+**node 1** slot and press it straight down until the white arms click shut.
+
+## 3. Connect and power up
+
+Connect either Ethernet port to your network, then plug the power in. Only
+the BMC starts. Give it **2 minutes** the first time.
+
+## 4. Check the BMC
+
+On your computer, open **https://turingpi.local/**, accept the certificate
+warning and log in as `root` / `turing`. You should see the **Info** page.
+If it does not load, look up `turingpi` in your router's DHCP leases and use
+its address
+([more](/handbook/how-to/turing-pi-2/connect-to-the-bmc/)).
+
+## 5. Install rpiboot
+
+`rpiboot` is what makes the CM4's storage show up on your computer.
+
+- **Windows:** run the [installer](https://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe).
+- **macOS, Linux:** build it, following [raspberrypi/usbboot](https://github.com/raspberrypi/usbboot#building).
+
+## 6. Connect the USB cable
+
+<Tabs>
+<TabItem label="2.4">
+From the vertical USB-A port labelled `USB_OTG`, beside the HDMI port, to
+your computer.
+</TabItem>
+<TabItem label="2.5">
+From the USB-C port labelled `USB_OTG` to your computer.
+</TabItem>
+</Tabs>
+
+## 7. Make the CM4 a USB drive
+
+Start `rpiboot` and leave it waiting:
+
+<Tabs>
+<TabItem label="Windows">
+```text
+cd "C:\Program Files (x86)\Raspberry Pi"
+rpiboot -d .\msd
+```
+</TabItem>
+<TabItem label="macOS">
+```shell
+sudo ./rpiboot
+```
+</TabItem>
+<TabItem label="Linux">
+```shell
+sudo ./rpiboot
+```
+</TabItem>
+</Tabs>
+
+In a second terminal, log in to the BMC and put node 1 into flash mode,
+then turn it on:
+
+```shell
+ssh root@turingpi.local
+tpi usb flash -n 1
+tpi power on -n 1
+```
+
+`rpiboot` prints a few lines and finishes. A new disk appears on your
+computer: the CM4's eMMC.
+
+## 8. Write Raspberry Pi OS
+
+In Raspberry Pi Imager:
+
+1. **OS:** Raspberry Pi OS (other) → **Raspberry Pi OS Lite (64-bit)**.
+2. **Storage:** the new disk.
+3. **Settings** (the cog, or Edit settings): host name `node1`, a user name
+   and password of your choice, and **Enable SSH**.
+4. **Write**, and wait for it to verify.
+
+## 9. Boot it
+
+Back on the BMC:
+
+```shell
+tpi usb host -n 1
+tpi power off -n 1
+tpi power on -n 1
+```
+
+Give it a minute: the first boot resizes the file system and makes its keys.
+
+## 10. Log in
+
+From your computer:
+
+```shell
+ssh your-user@node1.local
+```
+
+If `node1.local` does not answer, find `node1` in your router's DHCP leases
+and use its address. You are on your CM4.
+
+## Next
+
+- Update it: `sudo apt update && sudo apt -y full-upgrade`.
+- Fill the other slots, the same way (change `-n 1`).
+- Turn on its serial console, to reach it from the BMC with no network:
+  [Use a node's serial console](/handbook/how-to/turing-pi-2/node-console/).
+- Build something with them: [A Kubernetes cluster on a Turing Pi 2](/handbook/tutorials/clusters/kubernetes/).
