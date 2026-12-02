@@ -1,6 +1,6 @@
 ---
 title: Home
-description: 'A maintained fork of the Turing Pi 2 BMC firmware: updates that take themselves back, VLANs on the board''s own switch, a certificate that does not rot.'
+description: 'A maintained fork of the Turing Pi 2 BMC firmware, with updates that take themselves back, and of the Turing Pi documentation, kept current.'
 slug: index
 template: splash
 hero:
@@ -27,6 +27,19 @@ export const features = format(facts, 'features.count');
 <DemoView />
 
 <div data-tp-home>
+
+<Badge text="What this is" variant="note" size="medium" />
+
+## A firmware fork first, and the documentation with it
+
+Turing Machines have stopped working on the Turing Pi 2's software and its documentation. turingpi.xyz carries on with both:
+
+- **The firmware, mostly.** A maintained fork of the BMC firmware: the system image, the daemon, the web interface and `tpi`. The sections below are about it.
+- **The documentation.** [The handbook](/handbook/) carries on [docs.turingpi.com](https://docs.turingpi.com/): the boards, the compute modules and the clusters people build on them, reorganised and corrected, with the 2.4 and 2.5 revisions told apart.
+
+If Turing Machines take this work back into their own project, or open theirs to the community, this site steps aside.
+
+[Why the fork exists →](/about/)
 
 <Badge text="Updates that undo themselves" variant="note" size="medium" />
 
@@ -141,10 +154,16 @@ Upstream's last release was <Fact of="platform.upstream_last_version" />, in Feb
   href="https://turingpi.com/"
 />
 
+<LinkCard
+  title="The Turing Pi handbook"
+  description="The boards and their modules: getting started, flashing, specs, board revisions, and building a Kubernetes or Docker Swarm cluster. Carried on from docs.turingpi.com."
+  href="/handbook/"
+/>
+
 <CardGrid>
   <LinkCard title="Live demo" description="Stock and this fork, side by side, answering from a real board's data." href="#demo/fork" />
   <LinkCard title="Features" description={`${features} of them, each with the measurement behind it.`} href="/features/" />
-  <LinkCard title="Documentation" description="Install, upgrade, recover, monitor, and the full API." href="/guides/" />
+  <LinkCard title="Firmware guides" description="Install, upgrade, recover, monitor, and the full API." href="/guides/" />
   <LinkCard title="About" description="Why the fork exists, and what is still not fixed." href="/about/" />
 </CardGrid>
 
