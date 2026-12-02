@@ -252,6 +252,358 @@
     "collapsed": true
   },
   {
+    "label": "Handbook",
+    "items": [
+      {
+        "label": "Overview",
+        "link": "/handbook/"
+      },
+      {
+        "label": "Turing Pi 2",
+        "items": [
+          {
+            "label": "Intro & Specs",
+            "items": [
+              {
+                "label": "Overview",
+                "link": "/handbook/turing-pi2-intro/"
+              },
+              {
+                "label": "Specs and I/O Ports",
+                "link": "/handbook/turing-pi2-specs-and-io-ports/"
+              },
+              {
+                "label": "Compute modules",
+                "link": "/handbook/turing-pi2-supported-compute-modules/"
+              },
+              {
+                "label": "Case & Cooling",
+                "link": "/handbook/turing-pi2-specs-and-io-ports-case-and-cooling/"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "label": "Getting Started",
+            "items": [
+              {
+                "label": "Hardware installation",
+                "link": "/handbook/turing-pi2-hardware-installation/"
+              },
+              {
+                "label": "Power",
+                "link": "/handbook/turing-pi2-powering-on-the-device/"
+              },
+              {
+                "label": "First Steps",
+                "link": "/handbook/turing-pi2-installing-os/"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "label": "BMC",
+            "items": [
+              {
+                "label": "Intro & Specs",
+                "link": "/handbook/turing-pi2-bmc-intro-specs/"
+              },
+              {
+                "label": "BMC User Interface",
+                "link": "/handbook/turing-pi2-bmc-ui/"
+              },
+              {
+                "label": "Firmware upgrade",
+                "link": "/handbook/turing-pi2-bmc-firmware-upgrade/"
+              },
+              {
+                "label": "Upgrade v2.x to v2.x",
+                "link": "/handbook/turing-pi2-bmc-v2x-to-v2x/"
+              },
+              {
+                "label": "Upgrade v1.x to v2.x",
+                "link": "/handbook/turing-pi2-bmc-v1x-to-v2x/"
+              },
+              {
+                "label": "V2.1 network migration",
+                "link": "/handbook/v20-to-v21-migration/"
+              },
+              {
+                "label": "Run from SD",
+                "link": "/handbook/turing-pi2-bmc-run-from-sd/"
+              },
+              {
+                "label": "Failsafe boot",
+                "link": "/handbook/turing-pi2-bmc-failsafe-boot/"
+              },
+              {
+                "label": "How To's",
+                "link": "/handbook/turing-pi2-bmc-how-tos/"
+              },
+              {
+                "label": "Connect to the BMC",
+                "link": "/handbook/turing-pi2-bmc-how-to-get-started/"
+              },
+              {
+                "label": "BMC SD Card",
+                "link": "/handbook/turing-pi2-bmc-sd-card/"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "label": "TPI",
+            "items": [
+              {
+                "label": "Overview",
+                "link": "/handbook/tpi-overview/"
+              },
+              {
+                "label": "Installation",
+                "link": "/handbook/tpi-installation/"
+              },
+              {
+                "label": "Usage",
+                "link": "/handbook/tpi-usage/"
+              },
+              {
+                "label": "UART",
+                "link": "/handbook/tpi-uart/"
+              },
+              {
+                "label": "Accessing nodes' filesystems",
+                "link": "/handbook/tpi-accessing-nodes-filesystems/"
+              }
+            ],
+            "collapsed": true
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "label": "Turing RK1",
+        "items": [
+          {
+            "label": "Intro & Specs",
+            "link": "/handbook/turing-rk1-specs-and-io-ports/"
+          },
+          {
+            "label": "Mounting Heatsink",
+            "link": "/handbook/mounting-heatsink/"
+          },
+          {
+            "label": "Flashing OS",
+            "link": "/handbook/turing-rk1-flashing-os/"
+          },
+          {
+            "label": "NPU",
+            "link": "/handbook/turing-rk1-neural-processing-unit-npu/"
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "label": "Nvidia Jetson",
+        "items": [
+          {
+            "label": "Orin NX / Nano",
+            "items": [
+              {
+                "label": "Intro & Specs",
+                "link": "/handbook/nvidia-jetson-orin-nx-intro-specs/"
+              },
+              {
+                "label": "VMWare Player",
+                "link": "/handbook/nvidia-jetson-orin-nx-vmware-player-installation-and-preparation/"
+              },
+              {
+                "label": "Ubuntu 20.04 LTS",
+                "link": "/handbook/nvidia-jetson-orin-nx-ubuntu-2004-lts-installation/"
+              },
+              {
+                "label": "Flashing OS",
+                "link": "/handbook/orin-nxnano-flashing-os/"
+              },
+              {
+                "label": "Cooling",
+                "link": "/handbook/nvidia-jteson-orin-nxnano-cooling/"
+              },
+              {
+                "label": "Peripherals",
+                "link": "/handbook/nvidia-jetson-orin-nxnano-peripherals/"
+              },
+              {
+                "label": "JetPack & ML",
+                "link": "/handbook/orin-nxnano-configuring-installing-jetpack-and-other-machine-learning-software-testing/"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "label": "Nano (B01)",
+            "items": [
+              {
+                "label": "Intro & Specs",
+                "link": "/handbook/nvidia-jetson-nano-intro-specs/"
+              },
+              {
+                "label": "Flashing OS",
+                "link": "/handbook/nvidia-jetson-nano-flashing-os/"
+              }
+            ],
+            "collapsed": true
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "label": "Raspberry Pi",
+        "items": [
+          {
+            "label": "Intro & Specs",
+            "link": "/handbook/raspberry-pi-cm4-intro-specs/"
+          },
+          {
+            "label": "Module Installation",
+            "link": "/handbook/installing-raspberry-pi-cm4-onto-a-turing-pi-2-cluster-board/"
+          },
+          {
+            "label": "Flashing OS",
+            "link": "/handbook/raspberry-pi-cm4-flashing-os/"
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "label": "Advanced Topics",
+        "items": [
+          {
+            "label": "Kubernetes",
+            "items": [
+              {
+                "label": "The Plan",
+                "link": "/handbook/how-to-plan-kubernetes-installation/"
+              },
+              {
+                "label": "OS Setup",
+                "link": "/handbook/turing-pi2-kubernetes-os-setup/"
+              },
+              {
+                "label": "Kubernetes Installation",
+                "link": "/handbook/turing-pi2-kubernetes-installation/"
+              },
+              {
+                "label": "Helm and Arkade",
+                "link": "/handbook/turing-pi2-kubernetes-cluster-helm-and-arkade/"
+              },
+              {
+                "label": "Network Configuration",
+                "link": "/handbook/turing-pi2-kubernetes-network-configuration/"
+              },
+              {
+                "label": "Storage",
+                "link": "/handbook/turing-pi2-kubernetes-cluster-storage/"
+              },
+              {
+                "label": "Argo CD",
+                "link": "/handbook/turing-pi2-kubernetes-cluster-argo-cd/"
+              },
+              {
+                "label": "Sample app deployment",
+                "link": "/handbook/turing-pi2-kubernetes-cluster-sample-app-deployment/"
+              },
+              {
+                "label": "Nvidia Jetson",
+                "link": "/handbook/turing-pi2-kubernetes-cluster-nvidia-jetson/"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "label": "Docker Swarm",
+            "items": [
+              {
+                "label": "The Plan",
+                "link": "/handbook/docker-swarm-cluster-plan/"
+              },
+              {
+                "label": "Setup OS",
+                "link": "/handbook/docker-swarm-setup-os/"
+              },
+              {
+                "label": "Deploy",
+                "link": "/handbook/deploy/"
+              },
+              {
+                "label": "Network: keepalived",
+                "link": "/handbook/docker-swarm-network-keepalived/"
+              },
+              {
+                "label": "Storage: GlusterFS",
+                "link": "/handbook/docker-swarm-storage-glusterfs/"
+              },
+              {
+                "label": "Portainer",
+                "link": "/handbook/docker-swarm-portainer/"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "label": "BMC API",
+            "link": "/handbook/turing-pi2-bmc-api/"
+          },
+          {
+            "label": "Automating Node and USB Settings",
+            "link": "/handbook/turing-pi2-automating-node-and-usb-settings/"
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "label": "Turing Pi 1",
+        "items": [
+          {
+            "label": "Intro & Specs",
+            "link": "/handbook/turing-pi1-intro-specs/"
+          },
+          {
+            "label": "Getting Started",
+            "items": [
+              {
+                "label": "Power supply",
+                "link": "/handbook/turing-pi1-power-supply/"
+              },
+              {
+                "label": "Heatsink",
+                "link": "/handbook/turing-pi1-heatsink/"
+              },
+              {
+                "label": "Compute Modules",
+                "link": "/handbook/turing-pi1-compute-modules/"
+              },
+              {
+                "label": "Flashing compute modules",
+                "link": "/handbook/turing-pi1-flashing-compute-modules/"
+              },
+              {
+                "label": "Cluster Management Bus (i2c)",
+                "link": "/handbook/turing-pi1-cluster-management-bus-i2c/"
+              },
+              {
+                "label": "Mini ITX case",
+                "link": "/handbook/turing-pi1-mini-itx-case/"
+              }
+            ],
+            "collapsed": true
+          }
+        ],
+        "collapsed": true
+      }
+    ],
+    "collapsed": true
+  },
+  {
     "label": "News",
     "link": "/news/"
   },
