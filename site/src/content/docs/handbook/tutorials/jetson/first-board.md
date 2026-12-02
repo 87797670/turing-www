@@ -39,7 +39,10 @@ With the board unplugged:
 Node 2, not node 1, because flashing over USB fails in node 1 on some
 2.4 boards; on a 2.5 either works. You can move the module and its drive later.
 
-Connect Ethernet and power. Only the BMC starts.
+Connect Ethernet and power. Only the BMC starts. A new board runs Turing
+Machines' stock firmware; this tutorial is written for the community
+firmware, so install it now
+([Upgrading from stock](/guides/upgrade-from-stock/)).
 
 ## 3. Prepare the flashing computer
 

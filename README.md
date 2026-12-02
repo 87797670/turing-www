@@ -43,10 +43,10 @@ On the site: [what it does](https://turingpi.xyz/features/) ·
 
 ## The handbook
 
-The documentation for the boards themselves, and everything around them
-that is not this firmware:
+The documentation for:
 
 - the Turing Pi 2 and Turing Pi 1;
+- the community firmware that runs the Turing Pi 2's BMC;
 - the Turing RK1, Raspberry Pi CM4 and Nvidia Jetson modules that go in them;
 - the Kubernetes and Docker Swarm clusters people build on them.
 
@@ -55,9 +55,16 @@ It began as Turing Machines' own documentation
 and the original is still there to read. Here it has been rewritten,
 organised by
 [the four kinds of documentation](https://docs.divio.com/documentation-system/)
-(tutorials, how-to guides, reference, explanation) and then by hardware,
+(explanation, reference, how-to guides, tutorials) and then by subject,
 and corrected where it was wrong. It tells the 2.4 and 2.5 board revisions
 apart wherever they differ.
+
+It is written for the current community firmware release, and says where
+Turing Machines' stock firmware differs; pages that apply only to the stock
+firmware are kept apart. The firmware's own guides and reference are part
+of the same tree. Which release the docs describe, and how each new release
+gets documented:
+[The community firmware](site/src/content/docs/guides/index.md).
 
 Start at [the handbook's front page](site/src/content/docs/handbook/index.md);
 its pages are under [`site/src/content/docs/handbook/`](site/src/content/docs/handbook/).

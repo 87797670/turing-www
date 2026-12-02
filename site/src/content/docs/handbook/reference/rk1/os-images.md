@@ -32,7 +32,7 @@ The BSP images are the stable ones.
 | Server image | about 60 minutes | about 10 minutes |
 | Desktop image | about 90 minutes | about 15 minutes |
 
-How: [through the BMC](/handbook/how-to/turing-pi-2/flash-a-node/) or
+How: [through the BMC](/handbook/how-to/bmc-firmware/flash-a-node/) or
 [over USB](/handbook/how-to/rk1/flash-over-usb/).
 
 ## Boot order

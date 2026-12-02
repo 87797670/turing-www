@@ -1,14 +1,16 @@
 ---
-title: Recover the stock BMC
-description: "Get a stock Turing Pi 2 BMC that no longer boots, or no longer lets you in, working again: safe mode, fixing your files, and recovery mode."
-slug: handbook/how-to/turing-pi-2/recover-the-bmc
+title: Safe mode and factory reset
+description: "Get into a Turing Pi 2 BMC that no longer boots properly or lets you in: safe mode, fixing a broken file, a forgotten password, a factory reset."
+slug: handbook/how-to/bmc-firmware/safe-mode
 ---
 
-These steps are for **stock** firmware. For the firmware on this site, see
-[Recover a bad flash](/guides/recover-a-bad-flash/).
+Safe mode and the factory reset work the same on the community firmware and
+the stock firmware. If the trouble began with a firmware update, start with
+[Recover a bad flash](/guides/recover-a-bad-flash/) instead: the community
+firmware has usually undone a bad update by itself.
 
 What safe and recovery mode are, and why your files survive both:
-[What the BMC does](/handbook/explanation/turing-pi-2/the-bmc/#when-it-will-not-boot).
+[What the BMC does](/handbook/explanation/bmc-firmware/the-bmc/#when-it-will-not-boot).
 
 ## Boot into safe mode
 
@@ -78,26 +80,11 @@ The BMC starts as it was when its firmware was installed.
 
 ## Settings lost at every reboot
 
-If the BMC comes back with the password `turing`, a new certificate and
-none of your changes, after every reboot, it is starting in safe mode by
-itself. The firmware does this when the volume that holds your changes
-will not mount. It says nothing about it, and everything you change
-lives in memory until the next reboot. Check:
-
-```shell
-mount | grep ' / '
-dmesg | grep -i ubifs
-```
-
-`upperdir=/tmp/safemode/upper` in the first output confirms it; the second
-usually shows why (`UBIFS error ...`). Reboot once: it can be a one-off. If
-it happens again, the volume is damaged, and the settings on it cannot be
-read anyway. Delete it, as in [Reset it to factory
-settings](#reset-it-to-factory-settings), and the next boot creates a fresh
-one. One reader's board recovered this way
-([the report](/reference/known-faults/#the-board-forgets-everything-at-every-reboot)).
-This site's firmware shows a banner when it happens, with a button for the
-repair.
+If the BMC comes back with the factory password and a new certificate after
+every reboot, it is starting in safe mode by itself, because the volume
+holding your changes will not mount. The community firmware says so in a
+banner on every page, with a button to repair it:
+[Recover a bad flash](/guides/recover-a-bad-flash/#if-the-board-comes-up-but-forgets-its-settings-at-every-reboot).
 
 ## Recovery mode
 
@@ -110,5 +97,6 @@ boot.
 - **Running from an SD card**, it presents the card to a computer over
   USB as a storage device, so you can rewrite it.
 
-From there the way back is a fresh firmware image:
-[Upgrade the stock firmware](/handbook/how-to/turing-pi-2/upgrade-stock-firmware/).
+From there the way back is a fresh firmware image from an SD card:
+[Install](/guides/install/) for the community firmware, or
+[Upgrade the stock firmware](/handbook/how-to/stock-firmware/upgrade/).

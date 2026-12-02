@@ -43,14 +43,18 @@ time while it makes its keys.
 ## 4. Open the BMC
 
 On your computer, open **https://turingpi.local/**. Accept the certificate
-warning (the BMC signs its own) and log in as `root` / `turing`.
-
-You should see the **Info** page. If the page does not load, find the BMC's
+warning (the BMC issues its own). If the page does not load, find the BMC's
 address in your router's DHCP leases, under `turingpi`, and use that
-([more](/handbook/how-to/turing-pi-2/connect-to-the-bmc/)).
+([more](/handbook/how-to/bmc-firmware/connect-to-the-bmc/)).
 
-If there is no **Flash Node** page, the BMC's firmware is older than 2.0:
-[upgrade it](/handbook/how-to/turing-pi-2/upgrade-stock-firmware/) first.
+A new board runs Turing Machines' **stock** firmware: its interface logs
+in as `root` / `turing` and opens on an **Info** page. This tutorial is
+written for the **community** firmware. Install it now, following
+[Upgrading from stock](/guides/upgrade-from-stock/), and come back.
+
+On the community firmware, the BMC first asks for a new password: choose
+one of twelve characters or more. It is also the BMC's SSH password. You
+then see the **Dashboard**.
 
 ## 5. Download Ubuntu Server
 
@@ -61,15 +65,11 @@ Linux, `xz -d` the file.
 
 ## 6. Flash it
 
-In the BMC, open **Flash Node**, choose **Node 1** and the `.img` file,
-and press **Install OS**. Confirm.
-
-![The Flash Node page](../../../../../assets/handbook/a7f9f1f-image.png)
+In the BMC, open **Flash Node** (under Nodes), choose **Node 1** and the
+`.img` file, and press **Install OS**. Confirm.
 
 Leave the page open. Writing takes about an hour, then the BMC checks what
 it wrote. When it says it is done, node 1 reboots into Ubuntu by itself.
-
-![Flashing finished](../../../../../assets/handbook/09a96e5-image.png)
 
 ## 7. Find the RK1 on the network
 
@@ -81,11 +81,10 @@ which is wired to the BMC. Log in to the BMC from a terminal:
 ssh root@turingpi.local
 ```
 
-and open node 1's console (on BMC firmware older than 2.1, it is
-`/dev/ttyS2`):
+and open node 1's console:
 
 ```shell
-picocom -b 115200 /dev/ttyS1
+picocom /dev/ttyNode1
 ```
 
 Press Enter: an `ubuntu login:` prompt appears. Log in as `ubuntu` /

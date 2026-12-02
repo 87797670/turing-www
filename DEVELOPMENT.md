@@ -197,6 +197,8 @@ has no such route and must never be the thing that notices.
 site/
   src/content/docs/  the pages, each at the path that is its URL
     features/        one page per feature; data in front matter
+    handbook/        the docs: by kind (explanation, reference, how-to, tutorials),
+                     then by subject; documenting a release: guides/index.md
     why/             the full argument behind each feature
     changelog/       generated from each repository's CHANGELOG.md
     news/            one post per firmware release, generated from the same

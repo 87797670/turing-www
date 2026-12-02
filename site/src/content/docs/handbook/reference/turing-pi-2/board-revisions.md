@@ -31,7 +31,7 @@ September 2024, and the list of improvements formerly on docs.turingpi.com).
 
 | | 2.4 | 2.5 |
 |---|---|---|
-| **Nodes during a BMC reboot** | **Power-cycled**: the BMC drives their power directly | Stay powered on: their power is latched. A stock firmware upgrade still cycles them ([why](/handbook/how-to/turing-pi-2/upgrade-stock-firmware/)) |
+| **Nodes during a BMC reboot** | **Power-cycled**: the BMC drives their power directly | Stay powered on: their power is latched. A stock firmware upgrade still cycles them ([why](/handbook/how-to/stock-firmware/upgrade/)) |
 | **Serial console** | 3.3 V UART header: needs a USB to TTL cable | Also a built-in USB-UART converter, on a **USB-C** port |
 | **Flash storage** | 128 MB | 256 MB |
 | **Recovery** | | A **FEL button**, to recover from a failed firmware upgrade |
@@ -55,9 +55,10 @@ September 2024, and the list of improvements formerly on docs.turingpi.com).
 
 **2.5**
 
-- With two modules in flashing mode at once, the stock firmware's flash
-  writes to whichever it finds first, whatever node was chosen
-  ([details](/reference/known-faults/#flashing-a-module-may-not-target-the-module-you-chose)).
+- With two modules in flashing mode at once, the BMC may write to the
+  wrong one: the stock firmware writes to whichever it finds first, and the
+  community firmware's refusal of a module on the wrong port is not yet
+  proven ([details](/reference/known-faults/#flashing-a-module-may-not-target-the-module-you-chose)).
   Flash one node at a time.
 
 ## Which one you have
@@ -67,5 +68,5 @@ reliable: stock firmware built in 2024 reports a 2.5.2 as a 2.5.1
 ([how that was found](/reference/factory-firmware/)). The hardware is the
 surer test: a USB-C flashing port and a USB-C BMC console port mean a 2.5.
 
-For the firmware on this site, the revisions it runs on are listed in the
-[install guide](/guides/install/).
+The community firmware runs on every revision, 2.4 to 2.5.2
+([install guide](/guides/install/)).

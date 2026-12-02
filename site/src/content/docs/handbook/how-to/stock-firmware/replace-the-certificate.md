@@ -1,12 +1,13 @@
 ---
 title: Replace the BMC's certificate
 description: "Give the stock Turing Pi 2 BMC's web interface a certificate of your own, or regenerate its self-signed one."
-slug: handbook/how-to/turing-pi-2/replace-the-certificate
+slug: handbook/how-to/stock-firmware/replace-the-certificate
 ---
 
 The web interface is served by `bmcd`, the BMC's daemon, with a
 self-signed certificate it makes itself. These steps are for **stock**
-firmware; for the firmware on this site, see
+firmware. The community firmware renews its own certificate and installs
+yours from the web interface or `tpi tls install`:
 [Your own certificate](/guides/your-own-certificate/).
 
 ## Use your own certificate
@@ -41,7 +42,7 @@ firmware; for the firmware on this site, see
 ## Regenerate the self-signed certificate
 
 For a fresh key and certificate, for example after a
-[backup](/handbook/reference/turing-pi-2/web-interface/#info) left your
+[backup](/handbook/reference/stock-firmware/web-interface/#info) left your
 hands:
 
 ```shell

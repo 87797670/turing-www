@@ -28,5 +28,5 @@ Full details are in
 - **HDMI** in node 1 needs the SW1 switch set to `on off off on`
   ([SW1](/handbook/reference/turing-pi-2/headers-and-buttons/#hdmi-switch-sw1)).
 - **Serial:** its console reaches the BMC, but Raspberry Pi OS ships with it
-  off ([turning it on](/handbook/how-to/turing-pi-2/node-console/)). It has
+  off ([turning it on](/handbook/how-to/bmc-firmware/node-console/)). It has
   no second UART for the `UART2 DEBUG` headers.

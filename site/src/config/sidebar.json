@@ -113,146 +113,6 @@
   },
   {
     "label": "Docs",
-    "items": [
-      {
-        "label": "Overview",
-        "link": "/guides/"
-      },
-      {
-        "label": "Guides",
-        "items": [
-          {
-            "label": "Install",
-            "link": "/guides/install/"
-          },
-          {
-            "label": "Upgrading from stock",
-            "link": "/guides/upgrade-from-stock/"
-          },
-          {
-            "label": "Recover a bad flash",
-            "link": "/guides/recover-a-bad-flash/"
-          },
-          {
-            "label": "Your own certificate",
-            "link": "/guides/your-own-certificate/"
-          },
-          {
-            "label": "Segment the network",
-            "link": "/guides/segment-the-network/"
-          },
-          {
-            "label": "Should it face the internet?",
-            "link": "/guides/facing-the-internet/"
-          },
-          {
-            "label": "Monitor it",
-            "link": "/guides/monitor-it/"
-          },
-          {
-            "label": "Developing",
-            "link": "/guides/development/"
-          }
-        ],
-        "collapsed": true
-      },
-      {
-        "label": "Reference",
-        "items": [
-          {
-            "label": "Upstream vs this fork",
-            "link": "/reference/comparison/"
-          },
-          {
-            "label": "The factory firmware",
-            "link": "/reference/factory-firmware/"
-          },
-          {
-            "label": "Command line",
-            "link": "/reference/cli/"
-          },
-          {
-            "label": "Metrics",
-            "link": "/reference/metrics/"
-          },
-          {
-            "label": "The API",
-            "link": "/reference/api/"
-          },
-          {
-            "label": "Every operation",
-            "link": "/reference/api/operations/"
-          },
-          {
-            "label": "What each release's API had",
-            "link": "/reference/api-history/"
-          },
-          {
-            "label": "The board",
-            "link": "/reference/api/board/"
-          },
-          {
-            "label": "The nodes",
-            "link": "/reference/api/nodes/"
-          },
-          {
-            "label": "Firmware",
-            "link": "/reference/api/firmware/"
-          },
-          {
-            "label": "Storage",
-            "link": "/reference/api/storage/"
-          },
-          {
-            "label": "Network and time",
-            "link": "/reference/api/network/"
-          },
-          {
-            "label": "Cooling and thermals",
-            "link": "/reference/api/thermal/"
-          },
-          {
-            "label": "The gate's record",
-            "link": "/reference/gate-history/"
-          },
-          {
-            "label": "What is and isn't fixed",
-            "link": "/reference/known-faults/"
-          },
-          {
-            "label": "Changelogs",
-            "items": [
-              {
-                "label": "Every component",
-                "link": "/changelog/"
-              },
-              {
-                "label": "BMC-Firmware",
-                "link": "/changelog/firmware/"
-              },
-              {
-                "label": "bmcd",
-                "link": "/changelog/bmcd/"
-              },
-              {
-                "label": "BMC-UI",
-                "link": "/changelog/bmc-ui/"
-              },
-              {
-                "label": "tpi",
-                "link": "/changelog/tpi/"
-              }
-            ],
-            "collapsed": true
-          }
-        ],
-        "collapsed": true
-      }
-    ],
-    "collapsed": true
-  },
-  {
-    "label": "Handbook",
     "collapsed": true,
     "items": [
       {
@@ -260,94 +120,274 @@
         "link": "/handbook/"
       },
       {
-        "label": "Tutorials",
+        "label": "The community firmware",
+        "link": "/guides/"
+      },
+      {
+        "label": "Explanation",
         "collapsed": true,
         "items": [
           {
-            "label": "Get started",
+            "label": "Turing Pi 2",
             "collapsed": true,
             "items": [
               {
-                "label": "Turing RK1",
-                "link": "/handbook/tutorials/rk1/first-board/"
-              },
-              {
-                "label": "Raspberry Pi CM4",
-                "link": "/handbook/tutorials/cm4/first-board/"
-              },
-              {
-                "label": "Nvidia Jetson",
-                "link": "/handbook/tutorials/jetson/first-board/"
+                "label": "What the Turing Pi 2 is",
+                "link": "/handbook/explanation/turing-pi-2/the-board/"
               }
             ]
           },
           {
-            "label": "Build a cluster",
+            "label": "BMC firmware",
             "collapsed": true,
             "items": [
               {
-                "label": "A Kubernetes cluster on a Turing Pi 2",
+                "label": "What the BMC does",
+                "link": "/handbook/explanation/bmc-firmware/the-bmc/"
+              },
+              {
+                "label": "Should it face the internet?",
+                "link": "/guides/facing-the-internet/"
+              }
+            ]
+          },
+          {
+            "label": "Turing RK1",
+            "collapsed": true,
+            "items": [
+              {
+                "label": "How the RK1 boots",
+                "link": "/handbook/explanation/rk1/how-it-boots/"
+              }
+            ]
+          },
+          {
+            "label": "Clusters",
+            "collapsed": true,
+            "items": [
+              {
+                "label": "Planning a Kubernetes cluster",
+                "link": "/handbook/explanation/clusters/kubernetes/"
+              },
+              {
+                "label": "Planning a Docker Swarm cluster",
+                "link": "/handbook/explanation/clusters/docker-swarm/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Reference",
+        "collapsed": true,
+        "items": [
+          {
+            "label": "Turing Pi 2",
+            "collapsed": true,
+            "items": [
+              {
+                "label": "Turing Pi 2 specs",
+                "link": "/handbook/reference/turing-pi-2/specs/"
+              },
+              {
+                "label": "Board revisions",
+                "link": "/handbook/reference/turing-pi-2/board-revisions/"
+              },
+              {
+                "label": "Node slots",
+                "link": "/handbook/reference/turing-pi-2/node-slots/"
+              },
+              {
+                "label": "Headers and buttons",
+                "link": "/handbook/reference/turing-pi-2/headers-and-buttons/"
+              },
+              {
+                "label": "Power",
+                "link": "/handbook/reference/turing-pi-2/power/"
+              },
+              {
+                "label": "Case and cooling",
+                "link": "/handbook/reference/turing-pi-2/case-and-cooling/"
+              },
+              {
+                "label": "Compute modules",
+                "link": "/handbook/reference/turing-pi-2/compute-modules/"
+              },
+              {
+                "label": "BMC hardware",
+                "link": "/handbook/reference/turing-pi-2/bmc/"
+              }
+            ]
+          },
+          {
+            "label": "BMC firmware",
+            "collapsed": true,
+            "items": [
+              {
+                "label": "The web interface",
+                "link": "/handbook/reference/bmc-firmware/web-interface/"
+              },
+              {
+                "label": "tpi",
+                "link": "/handbook/reference/bmc-firmware/tpi/"
+              },
+              {
+                "label": "tpi: the newer commands in depth",
+                "link": "/reference/cli/"
+              },
+              {
+                "label": "The API",
                 "collapsed": true,
                 "items": [
                   {
                     "label": "Overview",
-                    "link": "/handbook/tutorials/clusters/kubernetes/"
+                    "link": "/reference/api/"
                   },
                   {
-                    "label": "1. Prepare the nodes",
-                    "link": "/handbook/tutorials/clusters/kubernetes/prepare-the-nodes/"
+                    "label": "Every operation",
+                    "link": "/reference/api/operations/"
                   },
                   {
-                    "label": "2. Install K3s",
-                    "link": "/handbook/tutorials/clusters/kubernetes/install-k3s/"
+                    "label": "What each release's API had",
+                    "link": "/reference/api-history/"
                   },
                   {
-                    "label": "3. Networking",
-                    "link": "/handbook/tutorials/clusters/kubernetes/networking/"
+                    "label": "The board",
+                    "link": "/reference/api/board/"
                   },
                   {
-                    "label": "4. Storage",
-                    "link": "/handbook/tutorials/clusters/kubernetes/storage/"
+                    "label": "The nodes",
+                    "link": "/reference/api/nodes/"
                   },
                   {
-                    "label": "5. Deploy an app",
-                    "link": "/handbook/tutorials/clusters/kubernetes/deploy-an-app/"
+                    "label": "Firmware",
+                    "link": "/reference/api/firmware/"
                   },
                   {
-                    "label": "6. Argo CD",
-                    "link": "/handbook/tutorials/clusters/kubernetes/argo-cd/"
+                    "label": "Storage",
+                    "link": "/reference/api/storage/"
                   },
                   {
-                    "label": "7. Add a Jetson GPU node",
-                    "link": "/handbook/tutorials/clusters/kubernetes/gpu-node/"
+                    "label": "Network and time",
+                    "link": "/reference/api/network/"
+                  },
+                  {
+                    "label": "Cooling and thermals",
+                    "link": "/reference/api/thermal/"
                   }
                 ]
               },
               {
-                "label": "A Docker Swarm cluster on a Turing Pi 2",
-                "collapsed": true,
+                "label": "Metrics",
+                "link": "/reference/metrics/"
+              },
+              {
+                "label": "Stock and community, side by side",
+                "link": "/reference/comparison/"
+              },
+              {
+                "label": "What is and isn't fixed",
+                "link": "/reference/known-faults/"
+              },
+              {
+                "label": "The gate's record",
+                "link": "/reference/gate-history/"
+              },
+              {
+                "label": "The factory firmware",
+                "link": "/reference/factory-firmware/"
+              },
+              {
+                "label": "Changelogs",
                 "items": [
                   {
-                    "label": "Overview",
-                    "link": "/handbook/tutorials/clusters/docker-swarm/"
+                    "label": "Every component",
+                    "link": "/changelog/"
                   },
                   {
-                    "label": "1. Create the swarm",
-                    "link": "/handbook/tutorials/clusters/docker-swarm/create-the-swarm/"
+                    "label": "BMC-Firmware",
+                    "link": "/changelog/firmware/"
                   },
                   {
-                    "label": "2. One address for the cluster",
-                    "link": "/handbook/tutorials/clusters/docker-swarm/keepalived/"
+                    "label": "bmcd",
+                    "link": "/changelog/bmcd/"
                   },
                   {
-                    "label": "3. Shared storage",
-                    "link": "/handbook/tutorials/clusters/docker-swarm/glusterfs/"
+                    "label": "BMC-UI",
+                    "link": "/changelog/bmc-ui/"
                   },
                   {
-                    "label": "4. Portainer",
-                    "link": "/handbook/tutorials/clusters/docker-swarm/portainer/"
+                    "label": "tpi",
+                    "link": "/changelog/tpi/"
                   }
-                ]
+                ],
+                "collapsed": true
+              }
+            ]
+          },
+          {
+            "label": "Turing RK1",
+            "collapsed": true,
+            "items": [
+              {
+                "label": "Turing RK1 specs",
+                "link": "/handbook/reference/rk1/specs/"
+              },
+              {
+                "label": "RK1 OS images",
+                "link": "/handbook/reference/rk1/os-images/"
+              }
+            ]
+          },
+          {
+            "label": "Raspberry Pi CM4",
+            "collapsed": true,
+            "items": [
+              {
+                "label": "Raspberry Pi CM4 specs",
+                "link": "/handbook/reference/cm4/specs/"
+              }
+            ]
+          },
+          {
+            "label": "Nvidia Jetson",
+            "collapsed": true,
+            "items": [
+              {
+                "label": "Jetson Orin NX and Orin Nano",
+                "link": "/handbook/reference/jetson/orin-nx-and-nano/"
+              },
+              {
+                "label": "Jetson Nano",
+                "link": "/handbook/reference/jetson/nano/"
+              }
+            ]
+          },
+          {
+            "label": "Turing Pi 1",
+            "collapsed": true,
+            "items": [
+              {
+                "label": "Turing Pi 1 specs",
+                "link": "/handbook/reference/turing-pi-1/specs/"
+              },
+              {
+                "label": "Turing Pi 1 management bus",
+                "link": "/handbook/reference/turing-pi-1/management-bus/"
+              }
+            ]
+          },
+          {
+            "label": "Stock firmware (original)",
+            "collapsed": true,
+            "items": [
+              {
+                "label": "The stock web interface",
+                "link": "/handbook/reference/stock-firmware/web-interface/"
+              },
+              {
+                "label": "The stock BMC API",
+                "link": "/handbook/reference/stock-firmware/api/"
               }
             ]
           }
@@ -366,60 +406,82 @@
                 "link": "/handbook/how-to/turing-pi-2/install-a-module/"
               },
               {
-                "label": "Connect to the BMC",
-                "link": "/handbook/how-to/turing-pi-2/connect-to-the-bmc/"
-              },
-              {
                 "label": "Open the BMC's serial console",
                 "link": "/handbook/how-to/turing-pi-2/serial-console/"
               },
               {
+                "label": "Set the board's MAC address",
+                "link": "/handbook/how-to/turing-pi-2/set-the-mac-address/"
+              }
+            ]
+          },
+          {
+            "label": "BMC firmware",
+            "collapsed": true,
+            "items": [
+              {
+                "label": "Install",
+                "link": "/guides/install/"
+              },
+              {
+                "label": "Upgrading from stock",
+                "link": "/guides/upgrade-from-stock/"
+              },
+              {
+                "label": "Connect to the BMC",
+                "link": "/handbook/how-to/bmc-firmware/connect-to-the-bmc/"
+              },
+              {
                 "label": "Flash a node from the BMC",
-                "link": "/handbook/how-to/turing-pi-2/flash-a-node/"
+                "link": "/handbook/how-to/bmc-firmware/flash-a-node/"
               },
               {
                 "label": "Use a node's serial console",
-                "link": "/handbook/how-to/turing-pi-2/node-console/"
+                "link": "/handbook/how-to/bmc-firmware/node-console/"
               },
               {
                 "label": "Mount a node's storage on the BMC",
-                "link": "/handbook/how-to/turing-pi-2/mount-a-node/"
+                "link": "/handbook/how-to/bmc-firmware/mount-a-node/"
               },
               {
                 "label": "Power nodes on at startup",
-                "link": "/handbook/how-to/turing-pi-2/power-nodes-at-startup/"
+                "link": "/handbook/how-to/bmc-firmware/power-nodes-at-startup/"
               },
               {
                 "label": "Install tpi",
-                "link": "/handbook/how-to/turing-pi-2/install-tpi/"
+                "link": "/handbook/how-to/bmc-firmware/install-tpi/"
               },
               {
                 "label": "Give the BMC a fixed address",
-                "link": "/handbook/how-to/turing-pi-2/set-a-fixed-address/"
+                "link": "/handbook/how-to/bmc-firmware/set-a-fixed-address/"
+              },
+              {
+                "label": "Segment the network",
+                "link": "/guides/segment-the-network/"
               },
               {
                 "label": "Secure SSH on the BMC",
-                "link": "/handbook/how-to/turing-pi-2/secure-ssh/"
+                "link": "/handbook/how-to/bmc-firmware/secure-ssh/"
               },
               {
-                "label": "Replace the BMC's certificate",
-                "link": "/handbook/how-to/turing-pi-2/replace-the-certificate/"
+                "label": "Your own certificate",
+                "link": "/guides/your-own-certificate/"
               },
               {
-                "label": "Set the board's MAC address",
-                "link": "/handbook/how-to/turing-pi-2/set-the-mac-address/"
+                "label": "Monitor it",
+                "link": "/guides/monitor-it/"
               },
               {
-                "label": "Upgrade the stock firmware",
-                "link": "/handbook/how-to/turing-pi-2/upgrade-stock-firmware/"
+                "label": "Recover a bad flash",
+                "link": "/guides/recover-a-bad-flash/"
               },
               {
-                "label": "Run the stock BMC from an SD card",
-                "link": "/handbook/how-to/turing-pi-2/run-the-bmc-from-sd/"
+                "label": "Safe mode and factory reset",
+                "link": "/handbook/how-to/bmc-firmware/safe-mode/"
               },
               {
-                "label": "Recover the stock BMC",
-                "link": "/handbook/how-to/turing-pi-2/recover-the-bmc/"
+                "label": "Developing",
+                "link": "/guides/development/"
               }
             ]
           },
@@ -528,156 +590,116 @@
                 "link": "/handbook/how-to/clusters/move-k3s-storage/"
               }
             ]
-          }
-        ]
-      },
-      {
-        "label": "Reference",
-        "collapsed": true,
-        "items": [
-          {
-            "label": "Turing Pi 2",
-            "collapsed": true,
-            "items": [
-              {
-                "label": "Turing Pi 2 specs",
-                "link": "/handbook/reference/turing-pi-2/specs/"
-              },
-              {
-                "label": "Board revisions",
-                "link": "/handbook/reference/turing-pi-2/board-revisions/"
-              },
-              {
-                "label": "Node slots",
-                "link": "/handbook/reference/turing-pi-2/node-slots/"
-              },
-              {
-                "label": "Headers and buttons",
-                "link": "/handbook/reference/turing-pi-2/headers-and-buttons/"
-              },
-              {
-                "label": "Power",
-                "link": "/handbook/reference/turing-pi-2/power/"
-              },
-              {
-                "label": "Case and cooling",
-                "link": "/handbook/reference/turing-pi-2/case-and-cooling/"
-              },
-              {
-                "label": "Compute modules",
-                "link": "/handbook/reference/turing-pi-2/compute-modules/"
-              },
-              {
-                "label": "BMC hardware",
-                "link": "/handbook/reference/turing-pi-2/bmc/"
-              },
-              {
-                "label": "The stock web interface",
-                "link": "/handbook/reference/turing-pi-2/web-interface/"
-              },
-              {
-                "label": "tpi",
-                "link": "/handbook/reference/turing-pi-2/tpi/"
-              },
-              {
-                "label": "The stock BMC API",
-                "link": "/handbook/reference/turing-pi-2/stock-api/"
-              }
-            ]
           },
           {
-            "label": "Turing RK1",
+            "label": "Stock firmware (original)",
             "collapsed": true,
             "items": [
               {
-                "label": "Turing RK1 specs",
-                "link": "/handbook/reference/rk1/specs/"
+                "label": "Upgrade the stock firmware",
+                "link": "/handbook/how-to/stock-firmware/upgrade/"
               },
               {
-                "label": "RK1 OS images",
-                "link": "/handbook/reference/rk1/os-images/"
-              }
-            ]
-          },
-          {
-            "label": "Raspberry Pi CM4",
-            "collapsed": true,
-            "items": [
-              {
-                "label": "Raspberry Pi CM4 specs",
-                "link": "/handbook/reference/cm4/specs/"
-              }
-            ]
-          },
-          {
-            "label": "Nvidia Jetson",
-            "collapsed": true,
-            "items": [
-              {
-                "label": "Jetson Orin NX and Orin Nano",
-                "link": "/handbook/reference/jetson/orin-nx-and-nano/"
+                "label": "Run the stock BMC from an SD card",
+                "link": "/handbook/how-to/stock-firmware/run-from-sd/"
               },
               {
-                "label": "Jetson Nano",
-                "link": "/handbook/reference/jetson/nano/"
-              }
-            ]
-          },
-          {
-            "label": "Turing Pi 1",
-            "collapsed": true,
-            "items": [
-              {
-                "label": "Turing Pi 1 specs",
-                "link": "/handbook/reference/turing-pi-1/specs/"
-              },
-              {
-                "label": "Turing Pi 1 management bus",
-                "link": "/handbook/reference/turing-pi-1/management-bus/"
+                "label": "Replace the BMC's certificate",
+                "link": "/handbook/how-to/stock-firmware/replace-the-certificate/"
               }
             ]
           }
         ]
       },
       {
-        "label": "Explanation",
+        "label": "Tutorials",
         "collapsed": true,
         "items": [
           {
-            "label": "Turing Pi 2",
+            "label": "Get started",
             "collapsed": true,
             "items": [
               {
-                "label": "What the Turing Pi 2 is",
-                "link": "/handbook/explanation/turing-pi-2/the-board/"
+                "label": "Turing RK1",
+                "link": "/handbook/tutorials/rk1/first-board/"
               },
               {
-                "label": "What the BMC does",
-                "link": "/handbook/explanation/turing-pi-2/the-bmc/"
+                "label": "Raspberry Pi CM4",
+                "link": "/handbook/tutorials/cm4/first-board/"
+              },
+              {
+                "label": "Nvidia Jetson",
+                "link": "/handbook/tutorials/jetson/first-board/"
               }
             ]
           },
           {
-            "label": "Turing RK1",
+            "label": "Build a cluster",
             "collapsed": true,
             "items": [
               {
-                "label": "How the RK1 boots",
-                "link": "/handbook/explanation/rk1/how-it-boots/"
-              }
-            ]
-          },
-          {
-            "label": "Clusters",
-            "collapsed": true,
-            "items": [
-              {
-                "label": "Planning a Kubernetes cluster",
-                "link": "/handbook/explanation/clusters/kubernetes/"
+                "label": "A Kubernetes cluster on a Turing Pi 2",
+                "collapsed": true,
+                "items": [
+                  {
+                    "label": "Overview",
+                    "link": "/handbook/tutorials/clusters/kubernetes/"
+                  },
+                  {
+                    "label": "1. Prepare the nodes",
+                    "link": "/handbook/tutorials/clusters/kubernetes/prepare-the-nodes/"
+                  },
+                  {
+                    "label": "2. Install K3s",
+                    "link": "/handbook/tutorials/clusters/kubernetes/install-k3s/"
+                  },
+                  {
+                    "label": "3. Networking",
+                    "link": "/handbook/tutorials/clusters/kubernetes/networking/"
+                  },
+                  {
+                    "label": "4. Storage",
+                    "link": "/handbook/tutorials/clusters/kubernetes/storage/"
+                  },
+                  {
+                    "label": "5. Deploy an app",
+                    "link": "/handbook/tutorials/clusters/kubernetes/deploy-an-app/"
+                  },
+                  {
+                    "label": "6. Argo CD",
+                    "link": "/handbook/tutorials/clusters/kubernetes/argo-cd/"
+                  },
+                  {
+                    "label": "7. Add a Jetson GPU node",
+                    "link": "/handbook/tutorials/clusters/kubernetes/gpu-node/"
+                  }
+                ]
               },
               {
-                "label": "Planning a Docker Swarm cluster",
-                "link": "/handbook/explanation/clusters/docker-swarm/"
+                "label": "A Docker Swarm cluster on a Turing Pi 2",
+                "collapsed": true,
+                "items": [
+                  {
+                    "label": "Overview",
+                    "link": "/handbook/tutorials/clusters/docker-swarm/"
+                  },
+                  {
+                    "label": "1. Create the swarm",
+                    "link": "/handbook/tutorials/clusters/docker-swarm/create-the-swarm/"
+                  },
+                  {
+                    "label": "2. One address for the cluster",
+                    "link": "/handbook/tutorials/clusters/docker-swarm/keepalived/"
+                  },
+                  {
+                    "label": "3. Shared storage",
+                    "link": "/handbook/tutorials/clusters/docker-swarm/glusterfs/"
+                  },
+                  {
+                    "label": "4. Portainer",
+                    "link": "/handbook/tutorials/clusters/docker-swarm/portainer/"
+                  }
+                ]
               }
             ]
           }

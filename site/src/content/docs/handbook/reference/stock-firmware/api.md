@@ -1,12 +1,14 @@
 ---
 title: The stock BMC API
 description: "The HTTP API of Turing Machines' stock BMC firmware 2.0.x: authentication, and every opt and type the web interface and tpi use."
-slug: handbook/reference/turing-pi-2/stock-api
+slug: handbook/reference/stock-firmware/api
 ---
 
 The stock BMC's daemon, `bmcd`, serves an HTTP API; its web interface and
 `tpi` both use it. This page describes it as of stock firmware **2.0.3**.
-The firmware on this site has a fuller, documented API:
+The community firmware answers most of these calls too, but from v2.55.0
+only over POST, never GET, for anything that changes state; its API is
+larger, and documented:
 [The API](/reference/api/).
 
 ## Authentication

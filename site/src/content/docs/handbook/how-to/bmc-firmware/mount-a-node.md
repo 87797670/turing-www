@@ -1,7 +1,7 @@
 ---
 title: Mount a node's storage on the BMC
 description: "Read and edit a Turing Pi 2 node's files from the BMC, without booting it, by restarting the node as a USB drive with tpi."
-slug: handbook/how-to/turing-pi-2/mount-a-node
+slug: handbook/how-to/bmc-firmware/mount-a-node
 ---
 
 The BMC can restart a node as a USB mass storage device, which it then

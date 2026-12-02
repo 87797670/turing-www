@@ -43,7 +43,7 @@ line tool or an API, without touching the hardware.
 That is what makes the board practical to run from elsewhere: a node that
 hangs can be power-cycled, and one that will not boot can be reflashed,
 without anyone standing next to it. More on it:
-[What the BMC does](/handbook/explanation/turing-pi-2/the-bmc/).
+[What the BMC does](/handbook/explanation/bmc-firmware/the-bmc/).
 
 ## What people build on it
 

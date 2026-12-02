@@ -42,11 +42,19 @@ the BMC starts. Give it **2 minutes** the first time.
 
 ## 4. Check the BMC
 
-On your computer, open **https://turingpi.local/**, accept the certificate
-warning and log in as `root` / `turing`. You should see the **Info** page.
-If it does not load, look up `turingpi` in your router's DHCP leases and use
-its address
-([more](/handbook/how-to/turing-pi-2/connect-to-the-bmc/)).
+On your computer, open **https://turingpi.local/** and accept the
+certificate warning. If it does not load, look up `turingpi` in your
+router's DHCP leases and use its address
+([more](/handbook/how-to/bmc-firmware/connect-to-the-bmc/)).
+
+A new board runs Turing Machines' **stock** firmware: its interface logs
+in as `root` / `turing` and opens on an **Info** page. This tutorial is
+written for the **community** firmware. Install it now, following
+[Upgrading from stock](/guides/upgrade-from-stock/), and come back.
+
+On the community firmware, the BMC first asks for a new password: choose
+one of twelve characters or more. It is also the BMC's SSH password. You
+then see the **Dashboard**.
 
 ## 5. Install rpiboot
 
@@ -140,5 +148,5 @@ and use its address. You are on your CM4.
 - Update it: `sudo apt update && sudo apt -y full-upgrade`.
 - Fill the other slots, the same way (change `-n 1`).
 - Turn on its serial console, to reach it from the BMC with no network:
-  [Use a node's serial console](/handbook/how-to/turing-pi-2/node-console/).
+  [Use a node's serial console](/handbook/how-to/bmc-firmware/node-console/).
 - Build something with them: [A Kubernetes cluster on a Turing Pi 2](/handbook/tutorials/clusters/kubernetes/).

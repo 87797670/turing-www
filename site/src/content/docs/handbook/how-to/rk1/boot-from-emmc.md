@@ -10,14 +10,14 @@ If the NVMe system is broken -- a damaged partition, a bad update -- start
 the eMMC one instead, for one boot, from the BMC. No change is saved.
 
 1. Log in to the BMC and open the node's
-   [serial console](/handbook/how-to/turing-pi-2/node-console/):
+   [serial console](/handbook/how-to/bmc-firmware/node-console/):
 
    ```shell
    ssh root@turingpi.local
-   picocom -b 115200 /dev/ttyS1
+   picocom /dev/ttyNode1
    ```
 
-   (`/dev/ttyS1` is node 1 on BMC firmware 2.1 and newer.)
+   (On stock firmware: `picocom -b 115200 /dev/ttyS1`.)
 
 2. Restart the node, from a second session on the BMC:
 

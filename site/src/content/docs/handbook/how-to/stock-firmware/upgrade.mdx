@@ -1,13 +1,13 @@
 ---
 title: Upgrade the stock firmware
 description: "Upgrade Turing Machines' BMC firmware on a Turing Pi 2: from the web interface on 2.x, or from an SD card from 1.x or a BMC that no longer boots."
-slug: handbook/how-to/turing-pi-2/upgrade-stock-firmware
+slug: handbook/how-to/stock-firmware/upgrade
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 This page is about Turing Machines' **stock** firmware. To move to the
-firmware on this site instead, follow
+community firmware instead, follow
 [Upgrading from stock](/guides/upgrade-from-stock/).
 
 Stock releases are at
@@ -20,7 +20,7 @@ A stock upgrade power-cycles all four nodes, on either revision. On a
 **2.4** the BMC's reboot cuts their power
 ([why](/handbook/reference/turing-pi-2/board-revisions/)). On a **2.5** the
 power stays on, but the stock daemon switches the nodes off and on again
-as it reapplies their saved state on start. This site's firmware leaves
+as it reapplies their saved state on start. The community firmware leaves
 the nodes running on a 2.5
 ([measured](/reference/comparison/#updating)).
 :::
@@ -115,7 +115,7 @@ The first boot takes over a minute while it makes new keys.
 **Card can't come out?** Left in, it would reinstall at every boot. Wipe its
 start instead: from the serial console, interrupt U-Boot and run
 `mmc erase 0 1000`; or boot into
-[safe mode](/handbook/how-to/turing-pi-2/recover-the-bmc/) and run
+[safe mode](/handbook/how-to/bmc-firmware/safe-mode/) and run
 `dd if=/dev/zero of=/dev/mmcblk0 count=4096`. Either way the card needs
 partitioning again afterwards.
 

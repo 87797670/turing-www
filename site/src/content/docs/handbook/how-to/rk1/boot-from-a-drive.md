@@ -6,7 +6,7 @@ slug: handbook/how-to/rk1/boot-from-a-drive
 
 **The eMMC still needs an image.** The bootloader always starts from the
 eMMC, then hands over to the drive, so
-[flash the eMMC](/handbook/how-to/turing-pi-2/flash-a-node/) first even
+[flash the eMMC](/handbook/how-to/bmc-firmware/flash-a-node/) first even
 if the system will run from a drive. The drive then wins: the RK1 boots
 NVMe, then SATA, then USB, then eMMC.
 

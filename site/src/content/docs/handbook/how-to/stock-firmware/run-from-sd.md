@@ -1,8 +1,11 @@
 ---
 title: Run the stock BMC from an SD card
 description: "Boot the Turing Pi 2's BMC from stock firmware on an SD card, leaving its own flash untouched, and how to upgrade it there."
-slug: handbook/how-to/turing-pi-2/run-the-bmc-from-sd
+slug: handbook/how-to/stock-firmware/run-from-sd
 ---
+
+This page is about the **stock** firmware's SD card image. The community
+firmware's card works differently: [Install](/guides/install/).
 
 The stock firmware's SD card image normally installs itself onto the BMC.
 With one file renamed, it runs from the card instead and leaves the BMC's
@@ -10,7 +13,7 @@ flash as it was: a way to try a version, or to run one without committing
 to it.
 
 1. **Write the card** with the firmware's `.img`, as for
-   [an upgrade from 1.x](/handbook/how-to/turing-pi-2/upgrade-stock-firmware/).
+   [an upgrade from 1.x](/handbook/how-to/stock-firmware/upgrade/).
    It ends up with two partitions.
 
 2. **Rename `install.txt`** on the first partition, to anything else, for
