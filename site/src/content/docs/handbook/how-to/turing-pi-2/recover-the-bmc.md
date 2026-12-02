@@ -15,9 +15,12 @@ What safe and recovery mode are, and why your files survive both:
 Safe mode starts the BMC with factory settings for one boot. None of your
 files are removed.
 
-1. Restart the BMC: press **BMC RESET**, or remove and restore power. On a
-   **2.4** board this also power-cycles the nodes.
-2. As it starts, hold **KEY1** for **5 seconds**.
+1. Press and hold **BMC RESET** and **KEY1** together.
+2. Release **BMC RESET**, count to five, then release **KEY1**.
+
+The BMC restarts, which on a **2.4** board also power-cycles the nodes. It
+comes up with its factory network settings, SSH on, and the login
+`root` / `turing`.
 
 On the [serial console](/handbook/how-to/turing-pi-2/serial-console/) you
 see:
@@ -45,6 +48,33 @@ mount_overlay && cd /mnt/overlay/upper
 The files you changed are under this directory, at their usual paths: a
 broken `/etc/ssh/sshd_config` is `etc/ssh/sshd_config` here. Fix or delete
 it, then `reboot`. The BMC starts normally, with your files.
+
+**Forgotten the root password?** Either way below works; then `reboot`.
+
+- Delete `/mnt/overlay/upper/etc/shadow`. The password goes back to the
+  factory one, `turing`.
+- Or add your SSH public key to
+  `/mnt/overlay/upper/root/.ssh/authorized_keys`, log in with it after the
+  reboot, and set a new password with `passwd`.
+
+## Reset it to factory settings
+
+To throw away **all** your changes for good -- settings, keys, files --
+delete the writable layer. In safe mode, without running `mount_overlay`
+first, check the volume is there:
+
+```shell
+ubinfo -d 0 -n 2
+```
+
+then delete it, and reboot:
+
+```shell
+ubirmvol /dev/ubi0 -N overlay
+reboot
+```
+
+The BMC starts as it was when its firmware was installed.
 
 ## Recovery mode
 

@@ -48,7 +48,8 @@ stepped around without losing it.
 **Safe mode** boots the image without your layer: factory settings, for
 one boot. Your files are untouched; they are mounted aside so you can fix
 the one that broke it, and the next normal boot uses them again. Hold
-**KEY1** for **5 seconds** while the BMC starts.
+**KEY1** while the BMC starts: press both buttons, let go of BMC RESET,
+and keep KEY1 held for five seconds more.
 
 **Recovery mode** is below that. Holding KEY1 for **15 seconds** while it
 starts, or having no valid system to boot, enters it. What it does depends

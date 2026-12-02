@@ -83,7 +83,7 @@ which versions they were written for.
 | | |
 |---|---|
 | **Turing Pi 2** | [Insert a module](/handbook/how-to/turing-pi-2/install-a-module/) · [connect to the BMC](/handbook/how-to/turing-pi-2/connect-to-the-bmc/) · [its serial console](/handbook/how-to/turing-pi-2/serial-console/) · [flash a node from the BMC](/handbook/how-to/turing-pi-2/flash-a-node/) · [a node's console](/handbook/how-to/turing-pi-2/node-console/) · [upgrade the stock firmware](/handbook/how-to/turing-pi-2/upgrade-stock-firmware/) · [and more](/handbook/how-to/turing-pi-2/power-nodes-at-startup/) |
-| **Turing RK1** | [Fit the heatsink](/handbook/how-to/rk1/fit-the-heatsink/) · [flash over USB](/handbook/how-to/rk1/flash-over-usb/) · [boot from a drive](/handbook/how-to/rk1/boot-from-a-drive/) · [use the NPU](/handbook/how-to/rk1/use-the-npu/) |
+| **Turing RK1** | [Fit the heatsink](/handbook/how-to/rk1/fit-the-heatsink/) · [flash over USB](/handbook/how-to/rk1/flash-over-usb/) · [boot from a drive](/handbook/how-to/rk1/boot-from-a-drive/) · [or from its eMMC](/handbook/how-to/rk1/boot-from-emmc/) · [use the NPU](/handbook/how-to/rk1/use-the-npu/) |
 | **Raspberry Pi CM4** | [Fit the adapter](/handbook/how-to/cm4/fit-the-adapter/) · [flash over USB](/handbook/how-to/cm4/flash-over-usb/) |
 | **Nvidia Jetson** | [Fit a heatsink](/handbook/how-to/jetson/fit-a-heatsink/) · [flash an Orin](/handbook/how-to/jetson/flash-orin/) · [set up JetPack](/handbook/how-to/jetson/set-up-jetpack/) · [flash a Nano](/handbook/how-to/jetson/flash-nano/) |
 | **Turing Pi 1** | [Flash a module](/handbook/how-to/turing-pi-1/flash-a-module/) · [use the management bus](/handbook/how-to/turing-pi-1/use-the-management-bus/) |
@@ -104,4 +104,5 @@ which versions they were written for.
 | | |
 |---|---|
 | **Turing Pi 2** | [What the Turing Pi 2 is](/handbook/explanation/turing-pi-2/the-board/) · [what the BMC does](/handbook/explanation/turing-pi-2/the-bmc/) |
+| **Turing RK1** | [How the RK1 boots](/handbook/explanation/rk1/how-it-boots/) |
 | **Clusters** | [Planning a Kubernetes cluster](/handbook/explanation/clusters/kubernetes/) · [planning a Docker Swarm cluster](/handbook/explanation/clusters/docker-swarm/) |

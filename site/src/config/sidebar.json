@@ -406,6 +406,10 @@
                 "link": "/handbook/how-to/turing-pi-2/replace-the-certificate/"
               },
               {
+                "label": "Set the board's MAC address",
+                "link": "/handbook/how-to/turing-pi-2/set-the-mac-address/"
+              },
+              {
                 "label": "Upgrade the stock firmware",
                 "link": "/handbook/how-to/turing-pi-2/upgrade-stock-firmware/"
               },
@@ -438,6 +442,10 @@
               {
                 "label": "Boot the RK1 from a drive",
                 "link": "/handbook/how-to/rk1/boot-from-a-drive/"
+              },
+              {
+                "label": "Boot an RK1 from its eMMC",
+                "link": "/handbook/how-to/rk1/boot-from-emmc/"
               },
               {
                 "label": "Change the RK1 CPU governor",
@@ -646,6 +654,16 @@
               {
                 "label": "What the BMC does",
                 "link": "/handbook/explanation/turing-pi-2/the-bmc/"
+              }
+            ]
+          },
+          {
+            "label": "Turing RK1",
+            "collapsed": true,
+            "items": [
+              {
+                "label": "How the RK1 boots",
+                "link": "/handbook/explanation/rk1/how-it-boots/"
               }
             ]
           },

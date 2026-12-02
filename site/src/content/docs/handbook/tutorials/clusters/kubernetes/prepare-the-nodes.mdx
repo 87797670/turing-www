@@ -35,11 +35,17 @@ Ubuntu Server for the RK1 already has cgroups and SSH. For each node:
    ```
 
 3. **Fix its address.** Find the Ethernet interface's name with `ip link`
-   (`eth0` here), then write `/etc/netplan/90-static.yaml`:
+   (`eth0` here). Remove the image's own network file, which asks DHCP for
+   an address, and write `/etc/netplan/01-static.yaml` in its place:
+
+   ```shell
+   sudo rm /etc/netplan/50-*
+   ```
 
    ```yaml
    network:
      version: 2
+     renderer: networkd
      ethernets:
        eth0:
          dhcp4: false
@@ -52,7 +58,7 @@ Ubuntu Server for the RK1 already has cgroups and SSH. For each node:
    ```
 
    ```shell
-   sudo chmod 600 /etc/netplan/90-static.yaml
+   sudo chmod 600 /etc/netplan/01-static.yaml
    sudo netplan apply
    ```
 

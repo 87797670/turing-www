@@ -37,17 +37,27 @@ How: [through the BMC](/handbook/how-to/turing-pi-2/flash-a-node/) or
 
 ## Boot order
 
-The RK1 boots from the first of these that holds a system:
+U-Boot on the RK1 tries these in order, and boots the first that holds a
+system:
 
-1. NVMe
-2. SATA
-3. USB
-4. eMMC
+```text
+boot_targets=mmc1 nvme scsi usb mmc0 pxe dhcp spi
+```
 
-The bootloader always runs from the **eMMC**, even when the system is on a
-drive: the RK3588 cannot start from the others by itself. So the eMMC must
-hold an image even when you run from a drive
-([Boot the RK1 from a drive](/handbook/how-to/rk1/boot-from-a-drive/)).
+That is: SD, NVMe, SATA, USB, the **eMMC**, then the network. A system on
+a drive therefore wins over the eMMC's; to boot the eMMC's once anyway, see
+[Boot an RK1 from its eMMC](/handbook/how-to/rk1/boot-from-emmc/).
+
+U-Boot itself always runs from the **eMMC**, even when the system is on a
+drive, so the eMMC must hold an image even when you run from a drive
+([why](/handbook/explanation/rk1/how-it-boots/)).
+
+## GPU acceleration
+
+The RK3588's GPU is a Mali-G610. Mainline Linux drives it with `panthor`
+(Linux 6.10 and newer, with Mesa 24.1 or newer); `panfrost` does not cover
+this GPU. The BSP-kernel images have relied on *panfork*, a separate
+userspace fork of Mesa, for acceleration.
 
 ## Known limitations
 

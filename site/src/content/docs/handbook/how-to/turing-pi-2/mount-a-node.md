@@ -19,8 +19,8 @@ On the BMC (`ssh root@turingpi.local`):
 
    It prints `ok`. Give it about 10 seconds.
 
-2. Mount the partition you need. The first is usually `/dev/sda1`; if
-   not, `dmesg | tail` names it.
+2. Mount the partition you need. Check with `lsblk` which disk the node
+   is (`/dev/sda`, or `/dev/sdb` if the BMC already has one):
 
    ```shell
    mkdir -p /mnt/node
@@ -29,17 +29,12 @@ On the BMC (`ssh root@turingpi.local`):
 
 3. Read or change what you need under `/mnt/node`.
 
-4. Unmount, and restart the node normally:
+4. Unmount, take the node out of drive mode, and turn it off:
 
    ```shell
    umount /mnt/node
+   tpi advanced normal -n 1
    tpi power off -n 1
-   tpi power on -n 1
    ```
 
-If the node does not boot afterwards, it may have been left as a USB
-device. Route it back to host, then power-cycle it again:
-
-```shell
-tpi usb host -n 1
-```
+   Turn it on again when you are ready: `tpi power on -n 1`.
