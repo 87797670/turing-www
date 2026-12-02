@@ -10,6 +10,8 @@ announces itself as **`turingpi.local`**. Give it 20 seconds, or 2 minutes
 on its very first boot.
 
 The login everywhere is **`root`** / **`turing`** until you change it.
+On this site's firmware, the web interface asks for a new password before
+anything else, and the API refuses most requests until you set one.
 
 ## Web interface
 

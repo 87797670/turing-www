@@ -25,4 +25,10 @@ fan over the modules, passive heatsinks are enough.
 | Case fan, ×1 | near the UART headers | 2-pin, 12 V |
 | PWM case fan, ×1 (**2.5**) | | 4-pin, speed set by the BMC |
 
+The stock firmware runs the PWM fan at a fixed speed: the step last set
+with `tpi cooling`, kept across restarts. It has no temperature to go by.
+This site's firmware reads the board's temperature sensor and speeds the
+fan up and down with it
+([See what the board sees](/features/see-what-the-board-sees/)).
+
 ![The node fan headers beside each slot, and the case fan header](../../../../../assets/handbook/2336f34-image.png)

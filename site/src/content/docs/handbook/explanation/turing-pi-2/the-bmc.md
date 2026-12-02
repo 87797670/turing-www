@@ -11,8 +11,8 @@ Pi 2 has one for its four nodes.
 
 ## A small Linux computer
 
-The BMC is an Allwinner T113-S3: two ARM cores, 128 MB of memory and 1 GB of
-NAND flash ([full specs](/handbook/reference/turing-pi-2/bmc/)). It runs a
+The BMC is an Allwinner T113-S3: two ARM cores, 128 MB of memory and 128 MB
+of NAND flash (256 MB on a 2.5) ([full specs](/handbook/reference/turing-pi-2/bmc/)). It runs a
 small Linux built with Buildroot, and it is on whenever the board has
 power, whether any node is.
 

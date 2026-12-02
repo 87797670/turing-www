@@ -28,6 +28,8 @@ the stock tool; the firmware on this site has its own:
 | `uart` | reads (`get`) or writes (`set --cmd`) a node's serial console |
 | `advanced` | special node modes, such as `msd`: the node as a USB drive |
 | `eth` | configures the on-board switch |
+| `cooling` | shows the fans (`status`) or sets one's speed step (`set`); the BMC keeps the speed after a restart |
+| `eeprom` | reads or writes the board's EEPROM on a **2.5**; hidden from `--help` ([its use](/handbook/how-to/turing-pi-2/set-the-mac-address/)) |
 | `firmware` | upgrades the BMC |
 | `info` | the board's details |
 | `reboot` | reboots the BMC. On a **2.4** board the nodes lose power until it is back |

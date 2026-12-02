@@ -15,9 +15,14 @@ Stock releases are at
 a `.tpu` file for upgrading from the web interface, an `.img` file for an
 SD card.
 
-:::caution[2.4 boards: shut the nodes down first]
-The upgrade ends with a BMC reboot. On a **2.4** board that power-cycles all
-four nodes ([why](/handbook/reference/turing-pi-2/board-revisions/)).
+:::caution[Shut the nodes down first]
+A stock upgrade power-cycles all four nodes, on either revision. On a
+**2.4** the BMC's reboot cuts their power
+([why](/handbook/reference/turing-pi-2/board-revisions/)). On a **2.5** the
+power stays on, but the stock daemon switches the nodes off and on again
+as it reapplies their saved state on start. This site's firmware leaves
+the nodes running on a 2.5
+([measured](/reference/comparison/#updating)).
 :::
 
 Which way depends on what the BMC runs now. The web interface's header

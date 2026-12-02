@@ -50,3 +50,10 @@ tpi uart -n 1 get
 ```
 
 Slow, but it needs no session and works from a script.
+
+## On this site's firmware
+
+Each node's console is also in the web interface, in the browser. It
+replays what the node printed before you opened it, so you see a boot you
+were not watching:
+[A console to every module](/features/a-console-to-every-module/).

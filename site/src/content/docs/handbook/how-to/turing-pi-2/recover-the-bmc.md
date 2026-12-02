@@ -76,6 +76,29 @@ reboot
 
 The BMC starts as it was when its firmware was installed.
 
+## Settings lost at every reboot
+
+If the BMC comes back with the password `turing`, a new certificate and
+none of your changes, after every reboot, it is starting in safe mode by
+itself. The firmware does this when the volume that holds your changes
+will not mount. It says nothing about it, and everything you change
+lives in memory until the next reboot. Check:
+
+```shell
+mount | grep ' / '
+dmesg | grep -i ubifs
+```
+
+`upperdir=/tmp/safemode/upper` in the first output confirms it; the second
+usually shows why (`UBIFS error ...`). Reboot once: it can be a one-off. If
+it happens again, the volume is damaged, and the settings on it cannot be
+read anyway. Delete it, as in [Reset it to factory
+settings](#reset-it-to-factory-settings), and the next boot creates a fresh
+one. One reader's board recovered this way
+([the report](/reference/known-faults/#the-board-forgets-everything-at-every-reboot)).
+This site's firmware shows a banner when it happens, with a button for the
+repair.
+
 ## Recovery mode
 
 If safe mode does not help, hold **KEY1** for **15 seconds** as the BMC

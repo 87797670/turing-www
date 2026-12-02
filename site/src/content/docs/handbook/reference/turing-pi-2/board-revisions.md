@@ -31,7 +31,7 @@ September 2024, and the list of improvements formerly on docs.turingpi.com).
 
 | | 2.4 | 2.5 |
 |---|---|---|
-| **Nodes during a BMC reboot** | **Power-cycled**: the BMC drives their power directly | Stay powered on |
+| **Nodes during a BMC reboot** | **Power-cycled**: the BMC drives their power directly | Stay powered on: their power is latched. A stock firmware upgrade still cycles them ([why](/handbook/how-to/turing-pi-2/upgrade-stock-firmware/)) |
 | **Serial console** | 3.3 V UART header: needs a USB to TTL cable | Also a built-in USB-UART converter, on a **USB-C** port |
 | **Flash storage** | 128 MB | 256 MB |
 | **Recovery** | | A **FEL button**, to recover from a failed firmware upgrade |

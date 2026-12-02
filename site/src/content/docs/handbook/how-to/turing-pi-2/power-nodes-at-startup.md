@@ -1,16 +1,25 @@
 ---
 title: Power nodes on at startup
-description: "Make the stock Turing Pi 2 BMC turn some or all nodes on by itself when the board gets power, and set USB routing before it does."
+description: "Which nodes the stock Turing Pi 2 BMC turns on when the board gets power, how to make it a fixed set, and setting USB routing first."
 slug: handbook/how-to/turing-pi-2/power-nodes-at-startup
 ---
 
-The stock BMC turns no node on when the board gets power. After a power
-cut, the cluster stays off until someone turns it on. A startup script on
-the BMC changes that.
+**The BMC remembers which nodes were on.** The stock daemon, `bmcd`, saves
+each node's power state whenever it changes. When the board gets power, it
+turns the nodes that were on back on. A node you had turned off stays off.
+So after a power cut the cluster comes back as it was. It restores the
+last USB routing too.
 
-## Turn nodes on
+This is how the stock daemon in firmware 2.1 behaves, read from
+[its source](https://github.com/turing-machines/bmcd); older firmware was
+not checked. The firmware on this site behaves the same after a power cut.
+On a BMC reboot it also leaves running nodes exactly as they are
+([changelog](/changelog/firmware/)).
 
-On the BMC, create `/etc/init.d/S99znodes`:
+## Always turn on a fixed set
+
+To have nodes come on at every start, whatever state they were left in,
+add a startup script. On the BMC, create `/etc/init.d/S99znodes`:
 
 ```sh
 #!/bin/sh
@@ -37,12 +46,14 @@ chmod +x /etc/init.d/S99znodes
 
 **2.4 boards only.** The USB lines of node 1 and node 2's Mini PCIe slots
 are shared with the USB OTG port. (A 2.5 gives the slots their own USB
-interface, so this does not apply.) While the OTG port is routed to node 1 or 2, a USB device in that
-node's Mini PCIe slot is not seen. After a cold start, the stock BMC routes
-it to node 1, as host.
+interface, so this does not apply.) While the OTG port is routed to node
+1 or 2, a USB device in that node's Mini PCIe slot is not seen. The BMC
+restores the last routing at startup; on a new board, or after a factory
+reset, that is node 1, as host.
 
-To free node 1's slot, route the port somewhere else before the nodes come
-up. In the same script, before `power on`:
+To free node 1's slot, route the port somewhere else once, with
+`tpi usb host -n 3`: the BMC remembers it. To be sure of it at every start,
+put the same line in the script, before `power on`:
 
 ```sh
 $TPI usb host -n 3

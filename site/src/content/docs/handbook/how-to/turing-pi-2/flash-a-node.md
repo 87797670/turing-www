@@ -17,6 +17,17 @@ written byte for byte; nothing is converted.
 With two modules waiting to be flashed at once, the stock firmware writes
 to whichever it finds first, whatever node you chose
 ([details](/handbook/reference/turing-pi-2/board-revisions/#known-problems-on-one-revision)).
+This site's firmware refuses a module found on another node's port, but
+that has not been proven on two modules at once
+([the fault](/reference/known-faults/#flashing-a-module-may-not-target-the-module-you-chose)).
+:::
+
+:::caution[Nodes 1 and 2: take USB cards out of the Mini PCIe slot]
+A USB device in node 1's or 2's Mini PCIe slot, a Zigbee stick say, can
+stop the module being found for flashing ("Compute module's USB interface
+not found"). Seen on a 2.4. Power the node off and remove the card while
+you flash, or flash the module in node 3 or 4
+([the report](/reference/known-faults/#flashing-a-module-in-slot-1-or-2-fails-when-a-mini-pcie-card-uses-usb)).
 :::
 
 ## From the web interface
@@ -60,6 +71,10 @@ tpi flash -n 1 -l -i /mnt/sdcard/images/your-image.img
 
 The progress counter stays at zero except for the time spent; that is
 normal. A small image takes 5 to 11 minutes.
+
+On this site's firmware, the web interface lists the images on the SD
+card and flashes one from there, without the upload:
+[Flash from the card](/features/flash-from-the-card/).
 
 ## How long it takes
 
