@@ -50,14 +50,14 @@ Install i2c-tools
 sudo apt-get install i2c-tools
 ```
 
-\{% hint style="info" %}\
+:::note
 If the command doesn't work update your pi
 
 ```text
 sudo apt-get update
 ```
 
-\{% endhint %}
+:::
 
 Now check our I2C devices on the CMB
 

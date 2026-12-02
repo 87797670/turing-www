@@ -1,5 +1,6 @@
 ---
 title: MacOS USB to TTL
+description: "Reach the Turing Pi 2 BMC's serial console from a Mac: a USB to TTL cable, the right /dev/cu.* port and screen at 115200 baud."
 slug: handbook/macos-usb-to-ttl
 tp:
   htmlTitle: MacOS USB to TTL | BMC | Turing Pi 2

@@ -1,6 +1,6 @@
 ---
 title: Flashing OS
-description: There are two ways to flash the RK1 firmware - either more convenient flashing using BMC (but slower, about 90 minutes for the Ubuntu Desktop image) or by using a Linux PC or VM and the USB cable (it's similar to flashing CM4). The difference in flashing time comes from the link speeds. This article will cover both ways of flashing the firmware as well as putting the firmware on external drives.
+description: "Flash an OS onto a Turing RK1 through the BMC (slower) or over USB from a Linux PC (faster), then run it from an external NVMe or SATA drive."
 slug: handbook/turing-rk1-flashing-os
 tp:
   htmlTitle: Flashing OS | Turing RK1
@@ -24,9 +24,9 @@ In this section:
 * [Flashing using Turing Pi 2 BMC](#flashing-using-turing-pi-2-bmc) (more convenient)
 * [Flashing using USB cable](/handbook/turing-rk1-flashing-os/#flashing-using-usb-cable) (faster)
 * [Post-install tasks](#post-install-tasks)
-* [Running off an external block device - prerequisites](#running-off-an-external-block-device---prerequisites)
-* [Running off an external block device - method 1](#running-off-an-external-block-device---method-1)
-* [Running off an external block device - method 2](#running-off-an-external-block-device---method-2)
+* [Running off an external block device - prerequisites](#running-off-an-external-block-device-prerequisites)
+* [Running off an external block device - method 1](#running-off-an-external-block-device-method-1)
+* [Running off an external block device - method 2](#running-off-an-external-block-device-method-2)
 
  
 

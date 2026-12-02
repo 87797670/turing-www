@@ -66,9 +66,9 @@ Once that's complete, you may see a message stating "The disk you inserted was n
 
 ## 3. Flash OS
 
-\{% hint style="info" %}\
-We recommend using [Hypriot OS](https://blog.hypriot.com/downloads/) and setup each node with SSH enabled Docker container, instead of connecting a keyboard and a mouse to USB ports.\
-\{% endhint %}
+:::note
+We recommend using [Hypriot OS](https://blog.hypriot.com/downloads/) and setup each node with SSH enabled Docker container, instead of connecting a keyboard and a mouse to USB ports.
+:::
 
 1. Find out the identifier of the Compute Module: `diskutil list` \(should be an 'external, physical' \~8/16/32 GB device, like `/dev/disk2`\)
 2. Unmount the disk: `diskutil unmountDisk /dev/disk2` \(substitute your disk identifier here!\)

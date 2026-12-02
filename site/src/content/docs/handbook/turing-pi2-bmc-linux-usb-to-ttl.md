@@ -1,5 +1,6 @@
 ---
 title: Linux USB to TTL
+description: "Reach the Turing Pi 2 BMC's serial console from Linux: a USB to TTL cable, find the port with dmesg, then screen or picocom at 115200 baud."
 slug: handbook/turing-pi2-bmc-linux-usb-to-ttl
 tp:
   htmlTitle: Linux to TTL Linux | Turing Pi2

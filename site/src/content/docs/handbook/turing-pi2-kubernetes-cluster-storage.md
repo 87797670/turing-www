@@ -261,7 +261,7 @@ Currently Longhorn is using /storage on every node, unless you are using SD card
 kubectl --namespace longhorn-system port-forward service/longhorn-frontend 9090:80
 ```
 
-And you should be able to get the sam GUI on [http://127.0.0.1/#/dashboard](http://127.0.0.1/#/dashboard)
+And you should be able to get the sam GUI on `http://127.0.0.1/#/dashboard`
 
 **Switch to Node tab, click on Operations and choose Edit node and add disks.**
 

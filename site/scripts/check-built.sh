@@ -100,12 +100,15 @@ images=$(find "$dist/assets" -type f \( -name '*.png' -o -name '*.jpg' \) | wc -
 # No Jinja and no Material block syntax reached a page: in the visible text
 # and in the JSON-LD, whose FAQ answers carried raw `{{ ... }}` under MkDocs.
 # A generator or a pasted page that writes either would print it literally.
-# Code is skipped: reference/metrics quotes a Prometheus template on purpose.
+# Code is skipped: reference/metrics quotes a Prometheus template on purpose,
+# and so is the copy button's data-code, which is the same code again
+# (handbook/deploy quotes `docker network inspect --format '{{json ...}}'`).
 leftovers=$(python3 - "$dist" <<'PY'
 import pathlib, re, sys
 for f in sorted(pathlib.Path(sys.argv[1]).rglob("index.html")):
     t = f.read_text(errors="replace")
     t = re.sub(r"<(pre|code)[\s>].*?</\1>", "", t, flags=re.S)
+    t = re.sub(r'\sdata-code="[^"]*"', "", t)
     if re.search(r"\{\{ *[a-z_]+[ .(|]|\{%|<p>(!!!|\?\?\?|===) ", t):
         print(f)
 PY

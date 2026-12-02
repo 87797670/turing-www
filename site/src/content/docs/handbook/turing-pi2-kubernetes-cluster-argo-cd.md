@@ -64,7 +64,7 @@ You can access the GUI of ArgoCD multiple ways.
 kubectl port-forward svc/argocd-server -n argocd 8080:443
 ```
 
-You should be able to access it on [https://localhost:8080](https://localhost:8080)
+You should be able to access it on `https://localhost:8080`
 
 **Option 2**: (Preferred) Use MetalLB to assign Unique IP to ArgoCD UI
 
