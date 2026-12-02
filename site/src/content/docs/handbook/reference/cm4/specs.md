@@ -23,7 +23,7 @@ Full details are in
   to fit a slot ([fitting it](/handbook/how-to/cm4/fit-the-adapter/)). A CM4
   Lite boots from an SD card in the adapter.
 - **No NVMe.** Its single PCIe lane does not reach the slot's M.2 drive.
-  SATA (in node 3), USB and Mini PCIe work
+  SATA (in node 3) and USB work; USB Mini PCIe cards only on a 2.4 board
   ([Node slots](/handbook/reference/turing-pi-2/node-slots/)).
 - **HDMI** in node 1 needs the SW1 switch set to `on off off on`
   ([SW1](/handbook/reference/turing-pi-2/headers-and-buttons/#hdmi-switch-sw1)).

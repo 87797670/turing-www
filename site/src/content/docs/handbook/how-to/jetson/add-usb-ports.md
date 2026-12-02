@@ -1,13 +1,19 @@
 ---
 title: Add USB ports for a Jetson
-description: "A Jetson cannot use the Turing Pi 2's USB OTG port for a keyboard. Add a Mini PCIe USB controller to node 1 instead: which ones work, and fitting one."
+description: "On a 2.4 Turing Pi 2, a Jetson cannot use the USB port for a keyboard. Add a Mini PCIe USB controller to node 1: which ones work, and fitting one."
 slug: handbook/how-to/jetson/add-usb-ports
 ---
 
-A Jetson cannot act as USB host on the port it is flashed through, so a
-keyboard and mouse on the board's USB OTG port do nothing for it. To give a
-Jetson in node 1 USB ports -- for its first-boot setup, say -- add a USB
-controller to node 1's Mini PCIe slot.
+A Jetson cannot act as USB host on the port it is flashed through.
+
+- **On a 2.5 board** this does not matter for node 1: its USB-A port is
+  wired to a different USB interface of the module, meant for a keyboard
+  and mouse, and the Mini PCIe slots of nodes 1 and 2 have their own USB as
+  well.
+- **On a 2.4 board** the USB-A port is the flashing port, so a keyboard on
+  it does nothing for a Jetson. To give a Jetson USB ports -- for its
+  first-boot setup, say -- add a USB controller to node 1's Mini PCIe slot,
+  as below.
 
 **Which controller:** any based on the Renesas **D720201** or **D720202**
 works without drivers.

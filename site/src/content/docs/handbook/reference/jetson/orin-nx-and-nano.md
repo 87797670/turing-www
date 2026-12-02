@@ -27,9 +27,10 @@ correspondingly higher figures.
   ([fitting one](/handbook/how-to/jetson/fit-a-heatsink/)).
 - **HDMI** works in node 1 with the SW1 switch at `off on on off`
   ([SW1](/handbook/reference/turing-pi-2/headers-and-buttons/#hdmi-switch-sw1)).
-- **No keyboard on the OTG port.** A Jetson cannot be USB host on its
-  flashing port, so a keyboard and mouse need a USB controller in a Mini
-  PCIe slot ([adding one](/handbook/how-to/jetson/add-usb-ports/)).
+- **A keyboard** works in node 1's USB-A port on a **2.5** board. On a
+  **2.4** that port is the flashing port, where a Jetson cannot be USB
+  host, so a keyboard needs a USB controller in a Mini PCIe slot
+  ([adding one](/handbook/how-to/jetson/add-usb-ports/)).
 - **Serial:** the debug console goes to the BMC; pins 8 and 10 of the GPIO
   header carry a second UART.
 - **Flashing** is done from an Ubuntu computer with Nvidia's tools, not

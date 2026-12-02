@@ -9,7 +9,7 @@ slug: handbook/reference/turing-pi-2/bmc
 | **SoC** | Allwinner T113-S3 |
 | **CPU** | 2 × ARM Cortex-A7 |
 | **Memory** | 128 MB DDR3 |
-| **Storage** | 1 GB NAND flash (MX35LF1GE4AB) |
+| **Storage** | NAND flash: 128 MB on a 2.4 (MX35LF1GE4AB, 1 Gbit), 256 MB on a 2.5 |
 | **Extra storage** | microSD slot, on the back of the board |
 | **Console** | 3.3 V UART header ([where](/handbook/reference/turing-pi-2/headers-and-buttons/#bmc)), 115200 baud |
 | **Default login** | `root` / `turing`, for SSH, the serial console and the web interface |

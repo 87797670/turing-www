@@ -1,16 +1,21 @@
 ---
 title: Open the BMC's serial console
-description: "Reach the Turing Pi 2 BMC's console over a 3.3 V USB to TTL cable from Windows, macOS or Linux: wiring, the port, and 115200 baud."
+description: "Reach the Turing Pi 2 BMC's serial console from Windows, macOS or Linux: USB-C on a 2.5, a 3.3 V USB to TTL cable on a 2.4, at 115200 baud."
 slug: handbook/how-to/turing-pi-2/serial-console
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 The serial console works with no network at all, shows the BMC's boot as
-it happens, and gives you a root shell. You need a **3.3 V** USB to TTL
-cable; a 5 V one can damage the board.
+it happens, and gives you a root shell.
 
-## 1. Wire it
+- **On a 2.5 board**, plug a USB-C cable into the BMC's USB-C console port:
+  it has its own USB-UART converter. Skip to step 2; the port appears on
+  your computer like any USB serial adapter.
+- **On a 2.4 board**, you need a **3.3 V** USB to TTL cable; a 5 V one can
+  damage the board.
+
+## 1. Wire it (2.4)
 
 To the BMC's UART header
 ([where it is](/handbook/reference/turing-pi-2/headers-and-buttons/#bmc)).

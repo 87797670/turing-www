@@ -25,12 +25,17 @@ and a USB-C port on a **2.5**, where the USB-A port is wired to node 1
 | Module | Mini PCIe | M.2 (NVMe) | SATA | USB 3.0 | USB 2.0 |
 |---|---|---|---|---|---|
 | **Turing RK1** | yes | yes, PCIe 3.0 ×4 | yes | yes | yes |
-| **Raspberry Pi CM4** | yes | **no** | yes | yes | yes |
+| **Raspberry Pi CM4** | 2.4 only | **no** | yes | yes | yes |
 | **Jetson Orin NX** | yes | yes, PCIe 4.0 ×4 | yes | yes | yes |
 | **Jetson Orin Nano** | yes | yes, PCIe 3.0 ×4 | yes | yes | yes |
 | **Jetson Xavier NX** | yes | yes, PCIe 4.0 ×4 | yes | yes | yes |
 | **Jetson TX2 NX** | yes | yes, PCIe 3.0 ×2 | yes | yes | yes |
 | **Jetson Nano (B01)** | no | yes, PCIe 2.0 ×1 | no | no | yes |
+
+On a **2.5** board the Mini PCIe slots' USB has its own interface on the
+module, which RK1 and Jetson modules have and a CM4 does not; so a CM4 on a
+2.5 cannot use a USB Mini PCIe card
+([Board revisions](/handbook/reference/turing-pi-2/board-revisions/#usb)).
 
 A CM4 has no PCIe lane to give an M.2 slot, so an NVMe drive behind a CM4
 node is not seen. Put the CM4 where it needs no M.2 drive, or boot it from

@@ -16,11 +16,13 @@ slug: handbook/reference/turing-pi-2/specs
 | **Display** | 1 × HDMI, 1 × DSI, on node 1 |
 | **Expansion** | 2 × Mini PCIe, on nodes 1 and 2; node 1's has a SIM slot |
 | **GPIO** | 40-pin header, Raspberry Pi layout, on node 1 ([differences](/handbook/reference/turing-pi-2/headers-and-buttons/#node-1)) |
-| **Fan headers** | 4 × 4-pin Micro JST 1.25 mm, one beside each node<br>1 × 2-pin 12 V case fan header |
+| **Fan headers** | 4 × 4-pin Micro JST 1.25 mm, one beside each node<br>1 × 2-pin 12 V case fan header; a **2.5** adds a 4-pin PWM case fan header the BMC controls |
 | **RTC battery** | CR2032; CR1220 on a **2.4** |
-| **BMC** | Micro USB port for flashing the BMC; 3.3 V serial console |
+| **BMC** | Micro USB port for flashing the BMC; 3.3 V serial console header. A **2.5** adds a USB-C console port and a FEL recovery button |
 | **Node serial** | 3.3 V UART headers for nodes 2–4; node 1's is on the GPIO header |
-| **Buttons** | KEY1 (all nodes on/off), BMC reset |
+| **Buttons** | KEY1 (all nodes on/off), BMC reset; FEL on a **2.5** |
+| **Expansion** (2.5) | 8-pin header: I²C, 4 GPIOs, 3.3 V, ground |
+| **Switch mode** (2.5) | a switch selects managed or unmanaged |
 | **Front panel** | Power and status LEDs, power and reset buttons |
 
 Some of this differs between the **2.4** and **2.5** boards: see

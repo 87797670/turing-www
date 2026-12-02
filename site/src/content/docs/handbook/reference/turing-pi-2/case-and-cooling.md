@@ -23,5 +23,6 @@ fan over the modules, passive heatsinks are enough.
 |---|---|---|
 | Node fans, ×4 | beside each node slot | 4-pin Micro JST 1.25 mm |
 | Case fan, ×1 | near the UART headers | 2-pin, 12 V |
+| PWM case fan, ×1 (**2.5**) | | 4-pin, speed set by the BMC |
 
 ![The node fan headers beside each slot, and the case fan header](../../../../../assets/handbook/2336f34-image.png)

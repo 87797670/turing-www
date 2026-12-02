@@ -37,7 +37,7 @@ With the board unplugged:
    down until the white arms click.
 
 Node 2, not node 1, because flashing over USB fails in node 1 on some
-boards. You can move the module and its drive later.
+2.4 boards; on a 2.5 either works. You can move the module and its drive later.
 
 Connect Ethernet and power. Only the BMC starts.
 

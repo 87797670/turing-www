@@ -11,7 +11,9 @@ Every UART on the board is **3.3 V**. A 5 V adapter can damage it.
 ### BMC
 
 The BMC's console is on the header near the buttons at the top edge of the
-board. The BMC runs Linux, and this is its login console.
+board. The BMC runs Linux, and this is its login console. A **2.5** board
+also has a USB-UART converter built in: a USB-C cable to the BMC's console
+port is enough, with no TTL adapter.
 
 ![The BMC's UART header beside the buttons](../../../../../assets/handbook/0ea5eab-image.png)
 
@@ -22,12 +24,13 @@ own. For a Raspberry Pi module:
 
 ![The Raspberry Pi 40-pin GPIO pinout](../../../../../assets/handbook/6b114d0-image.png)
 
-The header differs from a Raspberry Pi's or a Jetson's in two places:
+The header differs from a Raspberry Pi's or a Jetson's:
 
 - **Pins 8 and 10.** The module's debug UART goes to the BMC, so these pins
   carry a second UART on a Jetson and are not connected on a CM4.
-- **Pin 17 is ground**, not 3.3 V. Check that this does not clash with
-  anything you plug into the header.
+- **Pin 17 on a 2.4 board is ground**, not 3.3 V. Check that this does not
+  clash with anything you plug into the header. On a **2.5** it is 3.3 V,
+  as on a Raspberry Pi.
 
 ### Nodes 2 to 4
 

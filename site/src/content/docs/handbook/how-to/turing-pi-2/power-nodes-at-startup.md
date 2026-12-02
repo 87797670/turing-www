@@ -35,8 +35,9 @@ chmod +x /etc/init.d/S99znodes
 
 ## Set USB routing first
 
-The USB lines of node 1 and node 2's Mini PCIe slots are shared with the USB
-OTG port. While the OTG port is routed to node 1 or 2, a USB device in that
+**2.4 boards only.** The USB lines of node 1 and node 2's Mini PCIe slots
+are shared with the USB OTG port. (A 2.5 gives the slots their own USB
+interface, so this does not apply.) While the OTG port is routed to node 1 or 2, a USB device in that
 node's Mini PCIe slot is not seen. After a cold start, the stock BMC routes
 it to node 1, as host.
 
