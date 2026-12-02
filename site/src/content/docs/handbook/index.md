@@ -16,7 +16,9 @@ on top.
 This handbook began as the documentation Turing Machines publish at
 **[docs.turingpi.com](https://docs.turingpi.com/docs/turing-pi2-intro)**
 ([source](https://github.com/turing-machines/turingpi-docs), taken at commit
-`6fd1246`, 2026-11-17). They wrote it, the boards are theirs, and the
+`6fd1246`, 2026-11-17). On 2026-12-02 every page of that copy was
+compared with the live site, which ReadMe serves, and the text is the
+same. They wrote it, the boards are theirs, and the
 original is still there to read. Every page here started as their work; it
 has since been rewritten and reorganised, and errors found along the way
 corrected.
