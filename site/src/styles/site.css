@@ -481,3 +481,26 @@
     align-items: flex-start;
   }
 }
+
+/* ---- the docs overview: one width for the subject column ------------------ */
+/* The overview lists each kind's pages in its own table; one first-column
+   width makes the four tables line up. On a phone the tables keep their
+   natural widths. */
+/* The wrapper would otherwise take the first heading's space above it. */
+.sl-markdown-content .tp-kinds > .sl-heading-wrapper:first-child {
+  margin-top: 1.5em;
+}
+@media (min-width: 50rem) {
+  .sl-markdown-content .tp-kinds td:first-child {
+    width: 10rem;
+    min-width: 10rem;
+  }
+}
+
+/* ---- front page: room above each section's label --------------------------- */
+/* Each section opens with a badge. Without a margin it sits against the
+   last line of the section before, a caption or a plain link. */
+[data-tp-home] > .sl-badge:not(:first-child) {
+  display: inline-block;
+  margin-top: 2.5rem;
+}

@@ -1,5 +1,5 @@
 ---
-title: Handbook
+title: Docs overview
 description: 'The Turing Pi boards, the community BMC firmware and the compute modules: specs, flashing, the BMC, clusters. Carried on from docs.turingpi.com.'
 slug: handbook
 tp:
@@ -76,6 +76,8 @@ v2.57.0. The module and cluster pages have been rewritten, not re-tested:
 the commands and steps are the original's, corrected where they were
 plainly wrong, and pages say which versions they were written for.
 
+<div class="tp-kinds">
+
 ### Explanation
 
 | | |
@@ -121,3 +123,5 @@ plainly wrong, and pages say which versions they were written for.
 
 - [A Kubernetes cluster on a Turing Pi 2](/handbook/tutorials/clusters/kubernetes/), in six parts, plus an optional Jetson GPU node
 - [A Docker Swarm cluster on a Turing Pi 2](/handbook/tutorials/clusters/docker-swarm/), in four parts
+
+</div>
